@@ -45,6 +45,9 @@ public:
     guidata::GUIData::SPtr getData() {return m_data;}
     bool setData(const std::string& dataPath, sofa::simulation::Node::SPtr groot);
 
+    sofa::Index getIndex() {return m_index;}
+    void setIndex(const sofa::Index& index) {m_index=index;}
+
     double getStartValue() {return m_startValue;}
     void setStartValue(const double& startValue) {m_startValue=startValue;}
 

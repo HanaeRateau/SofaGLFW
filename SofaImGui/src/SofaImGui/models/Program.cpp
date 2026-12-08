@@ -176,6 +176,8 @@ bool Program::importProgram(const std::string &filename, sofa::simulation::Node:
                             std::shared_ptr<actions::Custom> custom = std::make_shared<actions::Custom>(duration);
                             if (e->FindAttribute("comment"))
                                 custom->setComment(e->Attribute("comment"));
+                            if (e->FindAttribute("index"))
+                                custom->setIndex(e->FindAttribute("index")->UnsignedValue());
                             if (e->FindAttribute("data"))
                                 custom->setData(e->Attribute("data"), groot);
                             if (e->FindAttribute("start"))
@@ -364,6 +366,7 @@ void Program::exportProgram(const std::string &filename)
                             xmlCustom->SetAttribute("name", "custom");
                             xmlCustom->SetAttribute("duration", custom->getDuration());
                             xmlCustom->SetAttribute("comment", custom->getComment());
+                            xmlCustom->SetAttribute("index", custom->getIndex());
                             xmlCustom->SetAttribute("data", custom->getData()->getData()->getPathName().c_str());
                             xmlCustom->SetAttribute("start", custom->getStartValue());
                             xmlCustom->SetAttribute("end", custom->getEndValue());
