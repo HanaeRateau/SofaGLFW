@@ -50,20 +50,6 @@ void MoveWindow::setTCPSliders(const double& x, const double& y, const double& z
     m_rx=rx; m_ry=ry; m_rz=rz;
 }
 
-void MoveWindow::clampTCPSliders(double& x, double& y, double& z, double& rx, double& ry, double& rz)
-{
-    models::guidata::EffectorGUIData::SPtr TCPGUIData = m_kinematicsGUIDataManager->getTCPGUIData();
-    const auto &initPosition = TCPGUIData->getTCPTargetInitPosition();
-    const double& min = TCPGUIData->getMin();
-    const double& max = TCPGUIData->getMax();
-    x = std::max(x, min + initPosition[0]); x = std::min(x, max + initPosition[0]);
-    y = std::max(y, min + initPosition[1]); y = std::min(y, max + initPosition[1]);
-    z = std::max(z, min + initPosition[2]); z = std::min(z, max + initPosition[2]);
-    rx = std::max(rx, min); rx = std::min(rx, max);
-    ry = std::max(ry, min); ry = std::min(ry, max);
-    rz = std::max(rz, min); rz = std::min(rz, max);
-}
-
 void MoveWindow::manageTCPSlidersInLocalFrame(const bool& valueChanged)
 {
     static bool pressed = false;
@@ -165,15 +151,18 @@ void MoveWindow::internalShowWindow()
                     double x = m_x; double y = m_y; double z = m_z;
                     double rx = m_rx; double ry = m_ry; double rz = m_rz;
                     localToGlobalFrame(x, y, z, rx, ry, rz);
-                    clampTCPSliders(x, y, z, rx, ry, rz);
                     ImGui::SameLine();
                     ImGui::AlignTextToFramePadding();
                     ImGui::TextDisabled("(X:%.1f, Y:%.1f, Z:%.1f, R:%.1f, P:%.1f, Y:%.1f)", x, y, z, rx, ry, rz);
                 }
             }
 
-            if(isDrivingSimulation() && !m_ws_localframe)
-                TCPGUIData->getTCPTargetPosition(m_x, m_y, m_z, m_rx, m_ry, m_rz);
+            if (isDrivingSimulation() && !m_ws_localframe)
+            {
+                static bool firstTime = true;
+                TCPGUIData->getTCPTargetPosition(m_x, m_y, m_z, m_rx, m_ry, m_rz, !firstTime);
+                firstTime = false;
+            }
 
             // TCP Target Position
             if (ImGui::CollapsingHeader((TCPGUIData->getLabel() + " Position").c_str(), ImGuiTreeNodeFlags_DefaultOpen))
@@ -253,10 +242,15 @@ void MoveWindow::internalShowWindow()
                     ImGui::EndPopup();
                 }
 
+                const auto& initPosition = TCPGUIData->getTCPTargetInitPosition();
+                sofa::type::Vec3 initRotation = initPosition.getOrientation().toEulerVector();
+                const double& min = TCPGUIData->getMinRotation();
+                const double& max = TCPGUIData->getMaxRotation();
+
                 bool valueChanged = false;
                 if (m_freeRoll)
                     ImGui::BeginDisabled();
-                valueChanged |= showSliderDouble("R", "##RSlider", "##RInput", &m_rx, TCPGUIData->getMinRotation(), TCPGUIData->getMaxRotation(), COLOR_RED);
+                valueChanged |= showSliderDouble("R", "##RSlider", "##RInput", &m_rx, m_ws_localframe ? min : min + initRotation[0], m_ws_localframe ? max : max + initRotation[0], COLOR_RED);
                 if (m_freeRoll)
                     ImGui::EndDisabled();
 
@@ -264,7 +258,7 @@ void MoveWindow::internalShowWindow()
 
                 if (m_freePitch)
                     ImGui::BeginDisabled();
-                valueChanged |= showSliderDouble("P", "##PSlider", "##PInput", &m_ry, TCPGUIData->getMinRotation(), TCPGUIData->getMaxRotation(), COLOR_GREEN);
+                valueChanged |= showSliderDouble("P", "##PSlider", "##PInput", &m_ry, m_ws_localframe ? min : min + initRotation[1], m_ws_localframe ? max : max + initRotation[1], COLOR_GREEN);
                 if (m_freePitch)
                     ImGui::EndDisabled();
 
@@ -272,7 +266,7 @@ void MoveWindow::internalShowWindow()
 
                 if (m_freeYaw)
                     ImGui::BeginDisabled();
-                valueChanged |= showSliderDouble("Y", "##YawSlider", "##YawInput", &m_rz, TCPGUIData->getMinRotation(), TCPGUIData->getMaxRotation(), COLOR_BLUE);
+                valueChanged |= showSliderDouble("Y", "##YawSlider", "##YawInput", &m_rz, m_ws_localframe ? min : min + initRotation[2], m_ws_localframe ? max : max + initRotation[2], COLOR_BLUE);
                 if (m_freeYaw)
                     ImGui::EndDisabled();
 
@@ -292,10 +286,7 @@ void MoveWindow::internalShowWindow()
                 double rx = m_rx; double ry = m_ry; double rz = m_rz;
 
                 if (m_ws_localframe)
-                {
                     localToGlobalFrame(x, y, z, rx, ry, rz);
-                    clampTCPSliders(x, y, z, rx, ry, rz);
-                }
 
                 TCPGUIData->setTCPTargetPosition(x, y, z,
                                                  m_freeRoll? rotation[0]: rx,

@@ -112,7 +112,7 @@ sofa::defaulttype::Rigid3Types::Coord EffectorGUIData::getTCPTargetPosition()
     return dposition->getValue()[getEffectorIndex(0)];
 }
 
-void EffectorGUIData::getTCPTargetPosition(double &x, double &y, double &z, double &rx, double &ry, double &rz)
+void EffectorGUIData::getTCPTargetPosition(double &x, double &y, double &z, double &rx, double &ry, double &rz, bool doPreventFlip)
 {
     if (OwnedBaseData::isDataValid(m_target))
     {
@@ -124,18 +124,93 @@ void EffectorGUIData::getTCPTargetPosition(double &x, double &y, double &z, doub
 
         sofa::type::Quat<SReal> q(position[3], position[4], position[5], position[6]);
         sofa::type::Vec3 rotation = q.toEulerVector();
+
+        if (doPreventFlip)
+        {
+            // Because we are recovering the TCP target from its quaternion, we lose the number of windings (2Pi) we had in the sliders
+            // To avoid shifting angles in the GUI sliders, we need to compute back the original Euler angles in the GUI that lead to the current TCP rotation.
+            // There are two cases: the original is a multiple of 2*Pi or the original is the Euler equivalent. We will take the closest to the current.
+            auto wrap2Pi = [](double angle, double target) -> SReal {
+                double two_pi = 2.0 * M_PI;
+                return angle + two_pi * std::round((target - angle) / two_pi);
+                };
+
+            // Shift each angle by multiples of 2*pi to match (rx, ry, rz)
+            sofa::type::Vec3 cand1(
+                wrap2Pi(rotation[0], rx),
+                wrap2Pi(rotation[1], ry),
+                wrap2Pi(rotation[2], rz)
+            );
+
+            // Also check the equivalent Euler representation (in case |ry| > pi/2)
+            sofa::type::Vec3 cand2(
+                wrap2Pi(rotation[0] + M_PI, rx),
+                wrap2Pi(M_PI - rotation[1], ry),
+                wrap2Pi(rotation[2] + M_PI, rz)
+            );
+
+            // Chooses the closest to the original values
+            sofa::type::Vec3 orig(rx, ry, rz);
+            rotation = ((cand1 - orig).norm2() <= (cand2 - orig).norm2()) ? cand1 : cand2;
+        }
+
         rx = rotation[0];
         ry = rotation[1];
         rz = rotation[2];
     }
 }
 
+sofa::defaulttype::Rigid3Types::Coord EffectorGUIData::clampTCPTarget(const double& x, const double& y, const double& z, 
+                                                                      const double& rx, const double& ry, const double& rz)
+{
+    RigidCoord position;
+    const auto& initPosition = getTCPTargetInitPosition();
+    const double& min = getMin();
+    const double& max = getMax();
+    position[0] = std::clamp(x, min + initPosition[0], max + initPosition[0]);
+    position[1] = std::clamp(y, min + initPosition[1], max + initPosition[1]);
+    position[2] = std::clamp(z, min + initPosition[2], max + initPosition[2]);
+
+    sofa::type::Quat<SReal> q = sofa::type::Quat<SReal>::createQuaterFromEuler(sofa::type::Vec3(rx, ry, rz));
+    sofa::type::Quat<SReal> qInit = initPosition.getOrientation();
+    sofa::type::Quat<SReal> qRelative = q * qInit.inverse();
+
+    sofa::type::Vec3 rotation = qRelative.toEulerVector();
+
+    rotation[0] = std::clamp(rotation[0], m_minRotation, m_maxRotation);
+    rotation[1] = std::clamp(rotation[1], m_minRotation, m_maxRotation);
+    rotation[2] = std::clamp(rotation[2], m_minRotation, m_maxRotation);
+
+    auto qTCP = getTCPTargetPosition().getOrientation();
+    auto qNew = sofa::type::Quat<SReal>::createQuaterFromEuler(rotation);
+    // Avoid sign flip of the quaternion
+    auto dot = sofa::type::dot(qNew, qTCP);
+    if (dot < 0.)
+        qNew *= -1.0;
+
+    position = RigidCoord(position.getCenter(), qNew * qInit);
+
+    return position;
+}
+
+float EffectorGUIData::preventFlip(const float& rBefore, const float& rAfter)
+{
+    if (std::abs(rAfter - rBefore) >= 2 * M_PI - std::numeric_limits<float>::epsilon())
+    {
+        if (rAfter > rBefore)
+            return rAfter - 2 * M_PI;
+
+        return rAfter + 2 * M_PI;
+    }
+    return rAfter;
+}
+
 void EffectorGUIData::setTCPTargetPosition(const RigidCoord& position)
 {
     if (OwnedBaseData::isDataValid(m_target))
     {
-        sofa::Data<VecCoord> vposition(sofa::type::vector<RigidCoord>(1, position));
-        m_target->getData()->copyValueFrom(vposition.getData());
+        sofa::type::Vec3 rotation = position.getOrientation().toEulerVector();
+        setTCPTargetPosition(position[0], position[1], position[2], rotation[0], rotation[1], rotation[2]);
     }
 }
 
@@ -143,10 +218,9 @@ void EffectorGUIData::setTCPTargetPosition(const double &x, const double &y, con
 {
     if (OwnedBaseData::isDataValid(m_target))
     {
-        sofa::type::Vec3 rotation(rx, ry, rz);
-        sofa::type::Quat<SReal> q = sofa::type::Quat<SReal>::createQuaterFromEuler(rotation);
-        RigidCoord position(sofa::type::Vec3(x, y, z), q);
-        sofa::Data<VecCoord> vposition(sofa::type::vector<RigidCoord>(1, position));
+        RigidCoord clampedPosition = clampTCPTarget(x, y, z, rx, ry, rz);
+
+        sofa::Data<VecCoord> vposition(sofa::type::vector<RigidCoord>(1, clampedPosition));
         m_target->getData()->copyValueFrom(vposition.getData());
     }
 }
