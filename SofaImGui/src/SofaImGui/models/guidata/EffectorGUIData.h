@@ -60,7 +60,7 @@ public:
     RigidCoord getTCPTargetInitPosition();
 
     RigidCoord getTCPTargetPosition();
-    void getTCPTargetPosition(double &x, double &y, double &z, double &rx, double &ry, double &rz);
+    void getTCPTargetPosition(double &x, double &y, double &z, double &rx, double &ry, double &rz, bool preventFlip=true);
 
     void setTCPTargetPosition(const RigidCoord& position);
     void setTCPTargetPosition(const double &x, const double &y, const double &z, const double &rx, const double &ry, const double &rz);
@@ -82,6 +82,8 @@ protected:
 
     void initFromEffector(softrobots::behavior::SoftRobotsBaseConstraint::SPtr effector);
     sofa::Index getEffectorIndex(const sofa::Index& index);
+    sofa::defaulttype::Rigid3Types::Coord clampTCPTarget(const double& x, const double& y, const double& z, const double& rx, const double& ry, const double& rz);
+    float preventFlip(const float& rBefore, const float& rAfter);
 
     double m_minRotation;
     double m_maxRotation;
