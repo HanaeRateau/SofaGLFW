@@ -172,6 +172,11 @@ sofa::defaulttype::Rigid3Types::Coord EffectorGUIData::clampTCPTarget(const doub
     position[2] = std::clamp(z, min + initPosition[2], max + initPosition[2]);
 
     sofa::type::Quat<SReal> q = sofa::type::Quat<SReal>::createQuaterFromEuler(sofa::type::Vec3(rx, ry, rz));
+    // Avoid sign flip of the quaternion
+    auto dot = sofa::type::dot(q, getTCPTargetPosition().getOrientation());
+    if (dot < 0.)
+        q *= -1.0;
+
     sofa::type::Quat<SReal> qInit = initPosition.getOrientation();
     sofa::type::Quat<SReal> qRelative = q * qInit.inverse();
 
@@ -181,28 +186,10 @@ sofa::defaulttype::Rigid3Types::Coord EffectorGUIData::clampTCPTarget(const doub
     rotation[1] = std::clamp(rotation[1], m_minRotation, m_maxRotation);
     rotation[2] = std::clamp(rotation[2], m_minRotation, m_maxRotation);
 
-    auto qTCP = getTCPTargetPosition().getOrientation();
     auto qNew = sofa::type::Quat<SReal>::createQuaterFromEuler(rotation);
-    // Avoid sign flip of the quaternion
-    auto dot = sofa::type::dot(qNew, qTCP);
-    if (dot < 0.)
-        qNew *= -1.0;
-
     position = RigidCoord(position.getCenter(), qNew * qInit);
 
     return position;
-}
-
-float EffectorGUIData::preventFlip(const float& rBefore, const float& rAfter)
-{
-    if (std::abs(rAfter - rBefore) >= 2 * M_PI - std::numeric_limits<float>::epsilon())
-    {
-        if (rAfter > rBefore)
-            return rAfter - 2 * M_PI;
-
-        return rAfter + 2 * M_PI;
-    }
-    return rAfter;
 }
 
 void EffectorGUIData::setTCPTargetPosition(const RigidCoord& position)
