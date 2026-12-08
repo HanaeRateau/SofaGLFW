@@ -24,7 +24,7 @@
 
 #include <SofaPython3/Sofa/Core/Binding_Base.h>
 #include <Binding_ProgramWindow.h>
-#include <Bindings_ProgramWindow_doc.h>
+#include <Binding_ProgramWindow_doc.h>
 
 #include <SofaPython3/PythonFactory.h>
 #include <SofaPython3/PythonEnvironment.h>

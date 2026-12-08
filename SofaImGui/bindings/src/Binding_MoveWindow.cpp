@@ -25,6 +25,7 @@
 
 #include <SofaPython3/Sofa/Core/Binding_Base.h>
 #include <Binding_MoveWindow.h>
+#include <Binding_MoveWindow_doc.h>
 
 #include <SofaPython3/PythonFactory.h>
 #include <SofaPython3/PythonEnvironment.h>
@@ -55,7 +56,7 @@ void moduleAddMoveWindow(py::module &m)
             SOFA_UNUSED(positionDescription);
             SOFA_UNUSED(rotationDescription);
             msg_deprecated(m_a_name) << "setTCPDescription is deprecated and will be removed in future versions. Use Sofa.ImGui.addTCP() instead";
-            }, "[DEPRECATED] Use Sofa.ImGui.addTCP() instead. Set the description displayed on the GUI(positionDescription, rotationDescription). Use this to display the right unit."
+            }, sofaimgui::python3::doc::movewindow::setTCPDescription
             );
 
     m_a.def("setTCPLimits",
@@ -66,7 +67,7 @@ void moduleAddMoveWindow(py::module &m)
             SOFA_UNUSED(minOrientation);
             SOFA_UNUSED(maxOrientation);
             msg_deprecated(m_a_name) << "setTCPLimits is deprecated and will be removed in future versions. Use Sofa.ImGui.addTCP() instead";
-            }, "[DEPRECATED] Use Sofa.ImGui.addTCP() instead. Set the sliders limits."
+            }, sofaimgui::python3::doc::movewindow::setTCPLimits
             );
 
     m_a.def("setActuatorsDescription",
@@ -74,7 +75,7 @@ void moduleAddMoveWindow(py::module &m)
         {
         SOFA_UNUSED(description);
         msg_deprecated(m_a_name) << "setActuatorsDescription is deprecated and will be removed in future versions. Use Sofa.ImGui.addActuator() instead";
-        }, "[DEPRECATED] Use Sofa.ImGui.addActuator() instead. Set the description displayed on the GUI. Use this to display the right info and unit."
+        }, sofaimgui::python3::doc::movewindow::setActuatorsDescription
         );
 
     m_a.def("setActuatorsLimits",
@@ -83,7 +84,7 @@ void moduleAddMoveWindow(py::module &m)
         SOFA_UNUSED(min);
         SOFA_UNUSED(max);
         msg_deprecated(m_a_name) << "setActuatorsLimits is deprecated and will be removed in future versions. Use Sofa.ImGui.addActuator() instead";
-        }, "[DEPRECATED] Use Sofa.ImGui.addActuator() instead. Set the sliders limits for the actuator number 'id'."
+        }, sofaimgui::python3::doc::movewindow::setActuatorsLimits
         );
 
     m_a.def("setActuatorLimits",
@@ -93,7 +94,7 @@ void moduleAddMoveWindow(py::module &m)
             SOFA_UNUSED(min);
             SOFA_UNUSED(max);
             msg_deprecated(m_a_name) << "setActuatorLimits is deprecated and will be removed in future versions. Use Sofa.ImGui.addActuator() instead";
-            }, "[DEPRECATED] Use Sofa.ImGui.addActuator() instead. Set the sliders limits for the actuator number 'id'."
+            }, sofaimgui::python3::doc::movewindow::setActuatorLimits
             );
 
     m_a.def("setActuators",
@@ -127,7 +128,7 @@ void moduleAddMoveWindow(py::module &m)
                     }
                 }
                 msg_deprecated(m_a_name) << "setActuators is deprecated and will be removed in future versions. Use Sofa.ImGui.addActuator() instead";
-            }, "[DEPRECATED] Use Sofa.ImGui.addActuator() instead. Set the actuators."
+            }, sofaimgui::python3::doc::movewindow::setActuators
             );
 
     m_a.def("addAccessory",
@@ -151,7 +152,7 @@ void moduleAddMoveWindow(py::module &m)
 
 
             msg_deprecated(m_a_name) << "addAccessory is deprecated and will be removed in future versions. Use Sofa.ImGui.addAccessoryFeature() instead";
-        }, "[DEPRECATED] Use Sofa.ImGui.addAccessoryFeature() instead. Add an accessory to the window."
+        }, sofaimgui::python3::doc::movewindow::addAccessory
         );
 }
 

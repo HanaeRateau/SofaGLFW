@@ -24,6 +24,7 @@
 
 #include <SofaPython3/Sofa/Core/Binding_Base.h>
 #include <Binding_IOWindow.h>
+#include <Binding_IOWindow_doc.h>
 
 #include <SofaPython3/PythonFactory.h>
 #include <SofaPython3/PythonEnvironment.h>
@@ -56,6 +57,9 @@ namespace sofaimgui::python3
 
 void moduleAddIOWindow(py::module &m)
 {
+
+    m.doc() = sofaimgui::python3::doc::iowindow::IOWindow;
+
     ImGuiGUI* gui = ImGuiGUI::getGUI();
     std::shared_ptr<ImGuiGUIEngine> engine = gui? gui->getGUIEngine() : nullptr;
 
@@ -75,7 +79,7 @@ void moduleAddIOWindow(py::module &m)
             }
         }
         , "label"_a, "data"_a, "min"_a = py::none(), "max"_a = py::none(), "group"_a = models::guidata::GUIData::DEFAULTGROUP, "help"_a = "", "type"_a = "double"
-        , "[DEPRECATED] Add a data to subscribe to in the IO window."
+        , sofaimgui::python3::doc::iowindow::addSubscribableData
         );
 
 
@@ -88,7 +92,7 @@ void moduleAddIOWindow(py::module &m)
             }
         }
         , "label"_a, "data"_a, "min"_a = py::none(), "max"_a = py::none(), "group"_a = models::guidata::GUIData::DEFAULTGROUP, "help"_a = "", "type"_a = "double"
-        , "Add a data to publish from the IO window."
+        , sofaimgui::python3::doc::iowindow::outputAddData
     );
 
 
@@ -101,7 +105,7 @@ void moduleAddIOWindow(py::module &m)
             }
         }
         , "label"_a, "data"_a, "min"_a = py::none(), "max"_a = py::none(), "group"_a = models::guidata::GUIData::DEFAULTGROUP, "help"_a = "", "type"_a = "double"
-        , "Add a data to subscribe to in the IO window."
+        , sofaimgui::python3::doc::iowindow::inputAddData
     );
 
 
@@ -114,7 +118,7 @@ void moduleAddIOWindow(py::module &m)
             }
         }
         , "label"_a, "data"_a, "min"_a = py::none(), "max"_a = py::none(), "group"_a = models::guidata::GUIData::DEFAULTGROUP, "help"_a = "", "type"_a = "double"
-        , "Add a data to subscribe to and publish from the IO window."
+        , sofaimgui::python3::doc::iowindow::addData
     );
 }
 

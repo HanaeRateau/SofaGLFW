@@ -24,7 +24,7 @@
 
 #include <SofaPython3/Sofa/Core/Binding_Base.h>
 #include <Binding_PlottingWindow.h>
-#include <Bindings_PlottingWindow_doc.h>
+#include <Binding_PlottingWindow_doc.h>
 
 #include <SofaPython3/PythonFactory.h>
 #include <SofaPython3/PythonEnvironment.h>

@@ -24,6 +24,7 @@
 
 #include <SofaPython3/Sofa/Core/Binding_Base.h>
 #include <Binding_DashboardWindow.h>
+#include <Binding_DashboardWindow_doc.h>
 
 #include <SofaPython3/PythonFactory.h>
 #include <SofaPython3/PythonEnvironment.h>
@@ -73,6 +74,8 @@ namespace sofaimgui::python3
 
 void moduleAddDashboardWindow(py::module &m)
 {
+    m.doc() = sofaimgui::python3::doc::dashboardwindow::DashboardWindow;
+
     ImGuiGUI* gui = ImGuiGUI::getGUI();
     std::shared_ptr<ImGuiGUIEngine> engine = gui? gui->getGUIEngine() : nullptr;
 
@@ -87,7 +90,7 @@ void moduleAddDashboardWindow(py::module &m)
             }
         }
         , "label"_a, "data"_a, "min"_a = py::none(), "max"_a = py::none(), "group"_a = models::guidata::GUIData::DEFAULTGROUP, "help"_a = "", "type"_a = "double"
-        , "Add a data to the DashboardWindow."
+        , sofaimgui::python3::doc::dashboardwindow::addData
     );
 }
 

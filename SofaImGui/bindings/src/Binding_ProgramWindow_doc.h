@@ -25,30 +25,39 @@ namespace sofaimgui::python3::doc::programwindow
     static auto ProgramWindow = R"(
             ProgramWindow is a Python module that provides bindings for the Program Window within Sofa Robotics.
             It allows users to set up the Program Window from their SOFA Python scene.
+
+            Usage:
+            ```python
+            import Sofa.ImGui
+            Sofa.ImGui.ProgramWindow.addGripper(gripperData, minClosingDistance, maxOpeningDistance)
+            Sofa.ImGui.ProgramWindow.setProgramFilename(filename)
+            ```
     )";
 
     static auto addGripper = R"(
         Add the pick action to the program window.
 
         Parameters:
-            data (sofa.core.BaseData): The data representing the gripper's distance.
+            data (BaseData): The data representing the gripper's distance.
             minClosingDistance (float): The minimum closing distance of the gripper.
             maxOpeningDistance (float): The maximum opening distance of the gripper.
-        )";
+    )";
 
     static auto setProgramFilename = R"(
         Set the program filename to import.
 
         Parameters:
             filename (str): The filename of the program to import.
-        )";
+    )";
     
     static auto importProgram = R"(
-        [DEPRECATED] Use setProgramFilename() instead.
+        :::info[DEPRECATED]
+        Use `ProgramWindow.setProgramFilename` instead.
+        :::
 
         Import a program from the specified filename.
 
         Parameters:
             filename (str): The filename of the program to import.
-        )";
+    )";
 }

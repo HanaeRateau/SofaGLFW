@@ -25,132 +25,145 @@ namespace sofaimgui::python3::doc::myrobotwindow
     static auto MyRobotWindow = R"(
         MyRobotWindow is a Python module that provides bindings for the MyRobot Window within Sofa Robotics.
         It allows users to set up the MyRobot Window from their SOFA Python scene.
-            )";
 
-    static auto old_addInformation =
-        R"(
-            [DEPRECATED] Use Sofa.ImGui.MyRobotWindow.Information.addData instead.
+        Usage:
+        ```python
+            import Sofa.ImGui as MyGui
 
-            Add an information to the MyRobot window of the GUI.
+            # Add an information to the MyRobot window of the GUI.
+            MyGui.MyRobotWindow.Information.addData(description, data, group, help)
 
-            Parameters:
-                description (str): Description of the information that will be displayed on the GUI.
-                data (object): The data to be displayed. It can be a list, a numpy array, or any other iterable object.
-            )";
+            # Add a setting to the MyRobot window of the GUI.
+            MyGui.MyRobotWindow.Settings.addData(description, data, min, max, group, help, type)
+        ```
+    )";
 
-    static auto old_addInformationInGroup =
-        R"(
-            [DEPRECATED] Use Sofa.ImGui.MyRobotWindow.Information.addData instead.
+    static auto old_addInformation = R"(
+        :::info[DEPRECATED]
+        Use `Sofa.ImGui.MyRobotWindow.Information.addData` instead.
+        :::
 
-            Add an information to the MyRobot window under the specified group.
+        Add an information to the MyRobot window of the GUI.
 
-            Parameters:
-                description (str): Description of the information that will be displayed.
-                data (object): The data to be displayed.
-                group (str): The group in which the information will be displayed.
-            )";
+        Parameters:
+            description (str): Description of the information that will be displayed on the GUI.
+            data (object): The data to be displayed. It can be a list, a numpy array, or any other iterable object.
+    )";
 
-    static auto old_addSetting =
-        R"(
-            [DEPRECATED] Use Sofa.ImGui.MyRobotWindow.Settings.addData instead.
+    static auto old_addInformationInGroup = R"(
+        :::info[DEPRECATED]
+        Use `MyRobotWindow.Information.addData` instead.
+        :::
 
-            Add a setting to the MyRobot window.
+        Add an information to the MyRobot window under the specified group.
 
-            Parameters:
-                description (str): Description of the setting that will be displayed.
-                data (object): The setting value.
-                min (object): The minimum allowed value.
-                max (object): The maximum allowed value.
-            )";
+        Parameters:
+            description (str): Description of the information that will be displayed.
+            data (object): The data to be displayed.
+            group (str): The group in which the information will be displayed.
+    )";
 
-    static auto old_addSettingInGroup =
-        R"(
-            [DEPRECATED] Use Sofa.ImGui.MyRobotWindow.Settings.addData instead.
+    static auto old_addSetting = R"(
+        :::info[DEPRECATED]
+        Use `MyRobotWindow.Settings.addData` instead.
+        :::
 
-            Add a setting to the MyRobot window under the specified group.
+        Add a setting to the MyRobot window.
 
-            Parameters:
-                description (str): Description of the setting that will be displayed.
-                data (object): The setting value.
-                min (object): The minimum allowed value.
-                max (object): The maximum allowed value.
-                group (str): The group in which the setting will be displayed.
-            )";
+        Parameters:
+            description (str): Description of the setting that will be displayed.
+            data (object): The setting value.
+            min (object): The minimum allowed value.
+            max (object): The maximum allowed value.
+    )";
 
-    static auto old_listAvailablePortsCallback =
-        R"(
-            [DEPRECATED] Use Sofa.ImGui.MyRobotWindow.Connection.registerAvailablePortsCallback instead.
+    static auto old_addSettingInGroup = R"(
+        :::info[DEPRECATED]
+        Use `MyRobotWindow.Settings.addData` instead.
+        :::
 
-            Register an object method that returns the available connection ports.
-            The method is called when the available ports are updated.
+        Add a setting to the MyRobot window under the specified group.
 
-            Parameters:
-                instance (object): The object containing the callback method.
-                callbackName (str): The name of the method that returns a list of port names.
-            )";
+        Parameters:
+            description (str): Description of the setting that will be displayed.
+            data (object): The setting value.
+            min (object): The minimum allowed value.
+            max (object): The maximum allowed value.
+            group (str): The group in which the setting will be displayed.
+    )";
 
-    static auto old_getSelectedPort =
-        R"(
-            [DEPRECATED] Use Sofa.ImGui.MyRobotWindow.Connection.getSelectedPort instead.
+    static auto old_listAvailablePortsCallback = R"(
+        :::info[DEPRECATED]
+        Use `MyRobotWindow.Connection.registerAvailablePortsCallback` instead.
+        :::
 
-            Get the port currently selected in the MyRobot window.
+        Register an object method that returns the available connection ports.
+        The method is called when the available ports are updated.
 
-            Returns:
-                str: The selected port name.
-            )";
+        Parameters:
+            instance (object): The object containing the callback method.
+            callbackName (str): The name of the method that returns a list of port names.
+    )";
 
-    static auto old_updateAvailablePorts =
-        R"(
-            [DEPRECATED] Use Sofa.ImGui.MyRobotWindow.Connection.updateAvailablePorts instead.
+    static auto old_getSelectedPort = R"(
+        :::info[DEPRECATED]
+        Use `MyRobotWindow.Connection.getSelectedPort` instead.
+        :::
 
-            Update the connection window with the ports returned by the registered callback.
-            )";
+        Get the port currently selected in the MyRobot window.
 
-    static auto registerAvailablePortsCallback =
-        R"(
-            Register an object method that returns the available connection ports.
-            The method is called when updateAvailablePorts() is invoked.
+        Returns:
+            str: The selected port name.
+    )";
 
-            Parameters:
-                instance (object): The object containing the callback method.
-                callbackName (str): The name of the method that returns a list of port names.
-            )";
+    static auto old_updateAvailablePorts = R"(
+        :::info[DEPRECATED]
+        Use `MyRobotWindow.Connection.updateAvailablePorts` instead.
+        :::
 
-    static auto getSelectedPort =
-        R"(
-            Get the port currently selected in the MyRobot window.
+        Update the connection window with the ports returned by the registered callback.
+    )";
 
-            Returns:
-                str: The selected port name.
-            )";
+    static auto registerAvailablePortsCallback = R"(
+        Register an object method that returns the available connection ports.
+        The method is called when updateAvailablePorts() is invoked.
 
-    static auto updateAvailablePorts =
-        R"(
-            Update the connection window with the ports returned by the registered callback.
-            )";
+        Parameters:
+            instance (object): The object containing the callback method.
+            callbackName (str): The name of the method that returns a list of port names.
+    )";
 
-    static auto information_addData =
-        R"(
-            Add information to the MyRobot window.
+    static auto getSelectedPort = R"(
+        Get the port currently selected in the MyRobot window.
 
-            Parameters:
-                label (str): The label displayed for the information.
-                data (object): The information value to display.
-                group (str, optional): The group in which the information is displayed. Default is "Default".
-                help (str, optional): Help text associated with the information. Default is an empty string.
-            )";
+        Returns:
+            str: The selected port name.
+    )";
 
-    static auto settings_addData =
-        R"(
-            Add a setting to the MyRobot window.
+    static auto updateAvailablePorts = R"(
+        Update the connection window with the ports returned by the registered callback.
+    )";
 
-            Parameters:
-                label (str): The label displayed for the setting.
-                data (object): The setting value.
-                min (object, optional): The minimum allowed value. Defaults to None.
-                max (object, optional): The maximum allowed value. Defaults to None.
-                group (str, optional): The group in which the setting is displayed. Default is "Default".
-                help (str, optional): Help text associated with the setting. Defaults to an empty string.
-                type (str, optional): The type of the setting, such as "double", "int", or "string". Defaults to "double".
-            )";
+    static auto information_addData = R"(
+        Add information to the MyRobot window.
+
+        Parameters:
+            label (str): The label displayed for the information.
+            data (object): The information value to display.
+            group (str): The group in which the information is displayed. Default is an empty string.
+            help (str): Help text associated with the information. Default is an empty string.
+    )";
+
+    static auto settings_addData = R"(
+        Add a setting to the MyRobot window.
+
+        Parameters:
+            label (str): The label displayed for the setting.
+            data (object): The setting value.
+            min (object, optional): The minimum allowed value. Defaults to None.
+            max (object, optional): The maximum allowed value. Defaults to None.
+            group (str, optional): The group in which the setting is displayed. Default is "Default".
+            help (str, optional): Help text associated with the setting. Defaults to an empty string.
+            type (str, optional): The type of the setting, such as "double", "int", or "string". Defaults to "double".
+    )";
 }
