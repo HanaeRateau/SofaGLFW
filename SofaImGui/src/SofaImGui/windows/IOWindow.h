@@ -163,6 +163,7 @@ class SOFAIMGUI_API IOWindow : public BaseWindow
 
     /// Sanitize the input string to match ROS requirements for topic and node name (no spaces, no special characters)
     bool sanitizeName(std::string &name);
+    bool sanitizeNameROS(std::string &name);
 
     /// Update ROS output lists with the topics selected from the GUI
     void updateROSOutput();

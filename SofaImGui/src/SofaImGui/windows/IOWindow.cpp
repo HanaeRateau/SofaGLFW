@@ -81,23 +81,29 @@ void IOWindow::onEndSimulationLoad()
 
     if (auto effector = m_kinematicsGUIDataManager->getTCPGUIData())
     {
-        m_selectableData[Role::PUBLISH][effector->getLabel()] = effector;
-        m_selectableData[Role::SUBSCRIBE][effector->getLabel()] = effector;
+        std::string sanitizedLabel = effector->getLabel();
+        sanitizeName(sanitizedLabel);
+        m_selectableData[Role::PUBLISH][sanitizedLabel] = effector;
+        m_selectableData[Role::SUBSCRIBE][sanitizedLabel] = effector;
     }
 
     for (auto actuator : m_kinematicsGUIDataManager->getActuators())
         if (actuator && actuator->isValid())
         {
-            m_selectableData[Role::PUBLISH][actuator->getLabel()] = actuator;
-            m_selectableData[Role::SUBSCRIBE][actuator->getLabel()] = actuator;
+            std::string sanitizedLabel = actuator->getLabel();
+            sanitizeName(sanitizedLabel);
+            m_selectableData[Role::PUBLISH][sanitizedLabel] = actuator;
+            m_selectableData[Role::SUBSCRIBE][sanitizedLabel] = actuator;
         }
 
     for (const auto& [group, accessories] : m_kinematicsGUIDataManager->getAccessories())
         for (auto accessory: accessories)
             if (accessory && accessory->isValid())
             {
-                m_selectableData[Role::PUBLISH][accessory->getLabel()] = accessory;
-                m_selectableData[Role::SUBSCRIBE][accessory->getLabel()] = accessory;
+                std::string sanitizedLabel = accessory->getLabel();
+                sanitizeName(sanitizedLabel);
+                m_selectableData[Role::PUBLISH][sanitizedLabel] = accessory;
+                m_selectableData[Role::SUBSCRIBE][sanitizedLabel] = accessory;
             }
 
 #if SOFAIMGUI_WITH_ROS
@@ -107,6 +113,17 @@ void IOWindow::onEndSimulationLoad()
 }
 
 bool IOWindow::sanitizeName(std::string &name)
+{
+    const std::string input = name;
+
+#if SOFAIMGUI_WITH_ROS
+    sanitizeNameROS(name);
+#endif
+
+    return input != name;
+}
+
+bool IOWindow::sanitizeNameROS(std::string &name)
 {
     const std::string input = name;
 
@@ -172,13 +189,23 @@ models::guidata::GUIData::SPtr IOWindow::addData(const std::string& label,
                                                  Role role)
 {
     auto newdData = BaseWindow::addData(label, data, min, max, group, tooltip);
+    std::string sanitizedLabel = label;
+
+    if (sanitizeName(sanitizedLabel))
+    {
+        FooterStatusBar::getInstance().setTempMessage("Invalid name for topic " + label + ". Sanitized: " + sanitizedLabel, FooterStatusBar::MWARNING);
+    }
+
 	if (role == Role::ALL)
 	{
-        m_selectableData[Role::PUBLISH][label] = newdData;
-        m_selectableData[Role::SUBSCRIBE][label] = newdData;
+        m_selectableData[Role::PUBLISH][sanitizedLabel] = newdData;
+        m_selectableData[Role::SUBSCRIBE][sanitizedLabel] = newdData;
 	}
     else
-        m_selectableData[role][label] = newdData;
+    {
+        m_selectableData[role][sanitizedLabel] = newdData;
+    }
+
     return newdData;
 }
 
@@ -517,12 +544,8 @@ void IOWindow::updateROSInput()
     {
         if (guiData && guiData->isValid())
         {
-            std::string dataLabel = label;
-            if (dataLabel.find("TCP") != std::string::npos) //TCP target
-                std::string dataLabel = "/TCPTarget/Frame";
-
-            if (m_subcriptionListboxItems[dataLabel])
-                m_rosnode->m_selectedDataToOverwrite[dataLabel] = guiData->getData();  // default temp value, will be overwritten by chosen topic's callback
+            if (m_subcriptionListboxItems[label])
+                m_rosnode->m_selectedDataToOverwrite[label] = guiData->getData();  // default temp value, will be overwritten by chosen topic's callback
         }
     }
 }

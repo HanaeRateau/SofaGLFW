@@ -33,67 +33,67 @@ class TestIOWindow : public BaseTest, public sofaimgui::windows::IOWindow
 public:
 
     // Name must not contain characters other than alphanumerics, '_', '~', '{', or '}'
-    void testSanitizeName();
+    void testSanitizeNameROS();
 };
 
-void TestIOWindow::testSanitizeName()
+void TestIOWindow::testSanitizeNameROS()
 {
     // - must not be empty
     std::string name = "";
-    EXPECT_TRUE(sanitizeName(name));
+    EXPECT_TRUE(sanitizeNameROS(name));
     EXPECT_EQ("noname", name);
 
     // - must not contain space
     name = "my name";
-    EXPECT_TRUE(sanitizeName(name));
+    EXPECT_TRUE(sanitizeNameROS(name));
     EXPECT_EQ("myname", name);
 
     // - must not contain special characters
     name = "my?!.,;:name";
-    EXPECT_TRUE(sanitizeName(name));
+    EXPECT_TRUE(sanitizeNameROS(name));
     EXPECT_EQ("myname", name);
 
     // - may contain alphanumeric characters ([0-9|a-z|A-Z]), underscores (_), or forward slashes (/)
     name = "My/Name1_";
-    EXPECT_FALSE(sanitizeName(name));
+    EXPECT_FALSE(sanitizeNameROS(name));
     EXPECT_EQ("My/Name1_", name);
 
     // - may use balanced curly braces ({}) for substitutions
     name = "my{name}";
-    EXPECT_FALSE(sanitizeName(name));
+    EXPECT_FALSE(sanitizeNameROS(name));
     EXPECT_EQ("my{name}", name);
 
     // - may start with a tilde (~), the private namespace substitution character
     name = "~/my~name";
-    EXPECT_TRUE(sanitizeName(name));
+    EXPECT_TRUE(sanitizeNameROS(name));
     EXPECT_EQ("~/myname", name);
 
     // - must not start with a numeric character ([0-9])
     name = "123myname";
-    EXPECT_TRUE(sanitizeName(name));
+    EXPECT_TRUE(sanitizeNameROS(name));
     EXPECT_EQ("myname", name);
 
     // - must not end with a forward slash (/)
     name = "myname/";
-    EXPECT_TRUE(sanitizeName(name));
+    EXPECT_TRUE(sanitizeNameROS(name));
     EXPECT_EQ("myname", name);
 
     // - must not contain any number of repeated forward slashes (/)
     name = "m///y//na/me/";
-    EXPECT_TRUE(sanitizeName(name));
+    EXPECT_TRUE(sanitizeNameROS(name));
     EXPECT_EQ("myna/me", name);
 
     // - must not contain any number of repeated underscores (_)
     name = "m___y__na_me";
-    EXPECT_TRUE(sanitizeName(name));
+    EXPECT_TRUE(sanitizeNameROS(name));
     EXPECT_EQ("myna_me", name);
 
     // - must separate a tilde (~) from the rest of the name with a forward slash (/), i.e. ~/foo not ~foo
     name = "~myname";
-    EXPECT_TRUE(sanitizeName(name));
+    EXPECT_TRUE(sanitizeNameROS(name));
     EXPECT_EQ("myname", name);
 }
 
-TEST_F(TestIOWindow, testSanitizeName) { this->testSanitizeName(); }
+TEST_F(TestIOWindow, testSanitizeName) { this->testSanitizeNameROS(); }
 
 } // namespace
