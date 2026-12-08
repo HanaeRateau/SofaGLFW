@@ -24,6 +24,7 @@
 
 #include <SofaPython3/Sofa/Core/Binding_Base.h>
 #include <Binding_MyRobotWindow.h>
+#include <Binding_MyRobotWindow_doc.h>
 
 #include <SofaPython3/PythonFactory.h>
 #include <SofaPython3/PythonEnvironment.h>
@@ -82,6 +83,8 @@ std::vector<std::string> listAvailablePortsCallback(const py::object& instance, 
 
 void moduleAddMyRobotWindow(py::module &m)
 {
+    m.doc() = sofaimgui::python3::doc::myrobotwindow::MyRobotWindow;
+
     ImGuiGUI* gui = ImGuiGUI::getGUI();
     std::shared_ptr<ImGuiGUIEngine> engine = gui? gui->getGUIEngine() : nullptr;
 
@@ -96,7 +99,7 @@ void moduleAddMyRobotWindow(py::module &m)
         {
             msg_deprecated(m_a_name) << "addInformation is deprecated and will be removed in future versions.Please use Sofa.ImGui.MyRobotWindow.Information.addData instead.";
             addInformation(engine, description, data, models::guidata::GUIData::DEFAULTGROUP, "");
-        }, "[DEPRECATED] Add an information to the window."
+        }, sofaimgui::python3::doc::myrobotwindow::old_addInformation
         );
 
     m_a.def("addInformationInGroup",
@@ -104,7 +107,7 @@ void moduleAddMyRobotWindow(py::module &m)
         {
             msg_deprecated(m_a_name) << "addInformationInGroup is deprecated and will be removed in future versions.Please use Sofa.ImGui.MyRobotWindow.Information.addData instead.";
             addInformation(engine, description, data, group, "");
-        }, "[DEPRECATED] Add an information to the window."
+        }, sofaimgui::python3::doc::myrobotwindow::old_addInformationInGroup
         );
 
     m_a.def("addSetting",
@@ -115,7 +118,7 @@ void moduleAddMyRobotWindow(py::module &m)
             {
                 addSetting(engine, description, data, min, max, models::guidata::GUIData::DEFAULTGROUP, "");
             }
-        }, "[DEPRECATED] Add a setting to the window."
+        }, sofaimgui::python3::doc::myrobotwindow::old_addSetting
         );
 
     m_a.def("addSettingInGroup",
@@ -126,7 +129,7 @@ void moduleAddMyRobotWindow(py::module &m)
             {
                 addSetting(engine, description, data, min, max, group, "");
             }
-        }, "[DEPRECATED] Add a setting to the window."
+        }, sofaimgui::python3::doc::myrobotwindow::old_addSettingInGroup
         );
 
     m_a.def("listAvailablePortsCallback",
@@ -140,7 +143,7 @@ void moduleAddMyRobotWindow(py::module &m)
                     return listAvailablePortsCallback(instance, callbackName);
                 };
             }
-        }, "[DEPRECATED] Registers the callback to list available ports. This function is called to list the available ports in Sofa.ImGui.MyRobotWindow.updateAvailablePorts.");
+        }, sofaimgui::python3::doc::myrobotwindow::old_listAvailablePortsCallback);
 
     m_a.def("getSelectedPort",
         [engine, m_a_name]() -> std::string
@@ -151,7 +154,7 @@ void moduleAddMyRobotWindow(py::module &m)
                 return engine->m_myRobotWindow.getSelectedPort();
             }
             return std::string();
-        }, "Get the port selected from the window."
+        }, sofaimgui::python3::doc::myrobotwindow::old_getSelectedPort
     );
     m_a.def("updateAvailablePorts",
         [engine, m_a_name]()
@@ -161,7 +164,7 @@ void moduleAddMyRobotWindow(py::module &m)
             {
                 engine->m_myRobotWindow.setAvailablePorts(engine->m_myRobotWindow.getConnection().listAvailablePortsCallback());
             }
-        }, "Update the list of available ports."
+        }, sofaimgui::python3::doc::myrobotwindow::old_updateAvailablePorts
     );
 
 	//*********************
@@ -180,7 +183,7 @@ void moduleAddMyRobotWindow(py::module &m)
                     return listAvailablePortsCallback(instance, callbackName);
                     };
             }
-        }, "Registers the callback to list available ports. This function is called to list the available ports in Sofa.ImGui.MyRobotWindow.Connection.updateAvailablePorts.");
+        }, sofaimgui::python3::doc::myrobotwindow::registerAvailablePortsCallback);
 
     m_a_connection.def("getSelectedPort",
         [engine]() -> std::string
@@ -190,7 +193,7 @@ void moduleAddMyRobotWindow(py::module &m)
                 return engine->m_myRobotWindow.getSelectedPort();
             }
             return std::string();
-        }, "Get the port selected from the window."
+        }, sofaimgui::python3::doc::myrobotwindow::getSelectedPort
     );
     m_a_connection.def("updateAvailablePorts",
         [engine]()
@@ -199,7 +202,7 @@ void moduleAddMyRobotWindow(py::module &m)
             {
                 engine->m_myRobotWindow.setAvailablePorts(engine->m_myRobotWindow.getConnection().listAvailablePortsCallback());
             }
-        }, "Update the list of available ports."
+        }, sofaimgui::python3::doc::myrobotwindow::updateAvailablePorts
     );
 
 	//**********************
@@ -221,7 +224,7 @@ void moduleAddMyRobotWindow(py::module &m)
 			}
 		}
         , "label"_a, "data"_a, "group"_a = models::guidata::GUIData::DEFAULTGROUP, "help"_a = ""
-        ,"Add an information to the window."
+        , sofaimgui::python3::doc::myrobotwindow::information_addData
 	);
 
 	//*******************
@@ -243,7 +246,7 @@ void moduleAddMyRobotWindow(py::module &m)
 			}
 		}
         , "label"_a, "data"_a, "min"_a = py::none(), "max"_a = py::none(), "group"_a = models::guidata::GUIData::DEFAULTGROUP, "help"_a = "", "type"_a = "double"
-		, "Add a setting to the window."
+		, sofaimgui::python3::doc::myrobotwindow::settings_addData
 	);
 
 }

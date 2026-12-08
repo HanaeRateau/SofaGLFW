@@ -637,7 +637,7 @@ void ImGuiGUIEngine::showViewportWindow(sofaglfw::SofaGLFWBaseGUI* baseGUI)
 
 void ImGuiGUIEngine::showOptionWindows()
 {
-    ImGuiWindowFlags windowFlags = ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoMove ;
+    ImGuiWindowFlags windowFlags = ImGuiWindowFlags_None ;
 
     for (const auto& window : m_windows)
     {

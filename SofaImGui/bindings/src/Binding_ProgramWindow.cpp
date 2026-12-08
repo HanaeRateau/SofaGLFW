@@ -24,6 +24,7 @@
 
 #include <SofaPython3/Sofa/Core/Binding_Base.h>
 #include <Binding_ProgramWindow.h>
+#include <Bindings_ProgramWindow_doc.h>
 
 #include <SofaPython3/PythonFactory.h>
 #include <SofaPython3/PythonEnvironment.h>
@@ -44,6 +45,8 @@ namespace sofaimgui::python3
 
 void moduleAddProgramWindow(py::module &m)
 {
+    m.doc() = sofaimgui::python3::doc::programwindow::ProgramWindow;
+    
     ImGuiGUI* gui = ImGuiGUI::getGUI();
     std::shared_ptr<ImGuiGUIEngine> engine = gui? gui->getGUIEngine() : nullptr;
 
@@ -61,7 +64,7 @@ void moduleAddProgramWindow(py::module &m)
                 models::actions::Pick::maxOpeningDistance = maxOpeningDistance;
                 models::actions::Pick::distance = data;
             }
-        }, "Add the pick action to the program window."
+        }, sofaimgui::python3::doc::programwindow::addGripper
         );
 
     m_a.def("setProgramFilename",
@@ -71,7 +74,7 @@ void moduleAddProgramWindow(py::module &m)
             {
                 engine->m_programWindow.saveProgramDirAndFilename(filename);
             }
-        }, "Set the program filename to import."
+        }, sofaimgui::python3::doc::programwindow::setProgramFilename
         );
 
     m_a.def("importProgram",
@@ -82,7 +85,7 @@ void moduleAddProgramWindow(py::module &m)
                 engine->m_programWindow.saveProgramDirAndFilename(filename);
             }
             msg_deprecated(m_a_name) << "Use setProgramFilename() instead.";
-        }, "[DEPRECATED] Use setProgramFilename() instead."
+        }, sofaimgui::python3::doc::programwindow::importProgram
         );
 }
 

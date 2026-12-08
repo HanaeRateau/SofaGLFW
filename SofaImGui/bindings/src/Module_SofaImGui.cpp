@@ -23,6 +23,7 @@
 #include <pybind11/stl.h>
 #include <pybind11/cast.h>
 
+#include <Module_SofaImGui_doc.h>
 #include <SofaImGui/init.h>
 #include <Binding_DashboardWindow.h>
 #include <Binding_IOWindow.h>
@@ -198,28 +199,30 @@ void setIPController(sofa::simulation::Node &TCPTargetNode,
 
 PYBIND11_MODULE(ImGui, m)
 {
+    m.doc() = sofaimgui::python3::doc::SofaImGui;
+
     // Deprecated
     m.def("setIPController", &setIPController
-          , "[DEPRECATED] Use setInverseProblemSolver instead.");
+          , sofaimgui::python3::doc::setIPController);
 
     m.def("setInverseProblemSolver", &setInverseProblemSolver
           , "solver"_a
-          , "Set the inverse problem solver for piloting TCP from the GUI.");
+          , sofaimgui::python3::doc::setInverseProblemSolver);
     m.def("addTCP", &addTCP
           , "label"_a, "constraint"_a, "min"_a, "max"_a, "group"_a = models::guidata::GUIData::DEFAULTGROUP, "help"_a = ""
           , "minRotation"_a = - 2 * std::numbers::pi, "maxRotation"_a = 2 * std::numbers::pi
-          , "Add a TCP to pilot from the Move, Program or IO windows.");
+          , sofaimgui::python3::doc::addTCP);
     m.def("addActuator", &addActuator
           , "label"_a, "constraint"_a, "min"_a, "max"_a, "group"_a = models::guidata::GUIData::DEFAULTGROUP, "help"_a = ""
-          , "Add an actuator to pilot from the Move, Program or IO windows.");
+          , sofaimgui::python3::doc::addActuator);
     m.def("addAccessoryFeature", &addAccessoryFeature
           , "accessoryLabel"_a, "featureLabel"_a, "data"_a, "min"_a=py::none(), "max"_a=py::none(),  "type"_a = "double"
-          , "Add an accessory (e.g. gripper) feature (e.g. opening) to the Move, Program or IO windows.");
+          , sofaimgui::python3::doc::addAccessoryFeature);
 
     m.def("getRobotConnectionToggle", &getRobotConnectionToggle
-          , "Get the value of the GUI simulation/robot connection toggle.");
+          , sofaimgui::python3::doc::getRobotConnectionToggle);
     m.def("setRobotConnectionToggle", &setRobotConnectionToggle
-          , "Set the value of the GUI simulation/robot connection toggle.");
+          , sofaimgui::python3::doc::setRobotConnectionToggle);
 
     moduleAddDashboardWindow(m);
     moduleAddIOWindow(m);

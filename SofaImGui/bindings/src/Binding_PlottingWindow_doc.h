@@ -20,24 +20,21 @@
 
 #pragma once
 
-namespace sofaimgui::python3::doc
+namespace sofaimgui::python3::doc::plottingwindow
 {
-static auto PlottingWindow = R"(
-        Usage:
-
-        import Sofa.ImGui
-
-        Sofa.ImGui.PlottingWindow.addData(description, data)
+    static auto PlottingWindow = R"(
+        PlottingWindow is a Python module that provides bindings for the Plotting Window within Sofa Robotics.
+        It allows users to set up the Plotting Window from their SOFA Python scene.
          )";
 
-        static auto addData =
-            R"(
-                Add data to the Plotting window of the GUI
+    static auto addData =
+        R"(
+            Add data to the Plotting window of the GUI
 
-                :param description: Description of the data that will be displayed on the GUI
-                :type description: string
-                :param data: Data to be displayed
-                :type data: BaseData*
-                :returns:  None.
-            )";
+            Parameters:
+                label (str): The label for the data.
+                data (object): The data to be plotted. It can be a list, a numpy array, or any other iterable object.
+                type (str, optional): The type of the data. It can be "double", "int", or "string". Default is "double".
+                subplotIndex (int, optional): The index of the subplot where the data will be plotted. Default is 0.
+        )";
 }
