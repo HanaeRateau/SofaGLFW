@@ -34,7 +34,7 @@ namespace sofaimgui::python3::doc
 
     static auto setIPController = R"(
         [DEPRECATED] Use setInverseProblemSolver instead.
-        
+
         This method is deprecated, use setInverseProblemSolver, addTCP, and addActuator instead.
 
         Parameters:
@@ -50,7 +50,7 @@ namespace sofaimgui::python3::doc
             solver (sofa.component.constraint.lagrangian.solver.ConstraintSolverImpl): The inverse problem solver to be set.
          )";
 
-    static auto addTCP = R"(
+    static auto addTCPTarget = R"(
         Add a TCP to pilot from the Move, Program or IO windows.
         From the `constraint` parameter, the target and the effector are automatically retrieved. 
         The target is the effectorGoal in the constraint and the effector is the mechanical state of the context of the constraint.
@@ -66,6 +66,10 @@ namespace sofaimgui::python3::doc
             maxRotation (float, optional): The maximum rotation value for the TCP. Default is 2 * pi.
          )";
 
+    static auto clearTCPTargets = R"(
+        Clear all added TCPTargets.
+    )"
+
     static auto addActuator = R"(
         Add an actuator to pilot from the Move, Program or IO windows.
 
@@ -78,6 +82,10 @@ namespace sofaimgui::python3::doc
             help (str, optional): Help text for the actuator. Default is an empty string.
          )";
 
+    static auto clearActuators = R"(
+        Clear all added actuators.
+    )"
+
     static auto addAccessoryFeature = R"(
         Add an accessory (e.g. gripper) feature (e.g. opening) to the Move, Program or IO windows.
 
@@ -89,6 +97,10 @@ namespace sofaimgui::python3::doc
             max (float, optional): The maximum value for the feature. Default is None.
             type (str, optional): The type of the feature. Default is "double".
          )";
+
+    static auto clearAccessoryFeatures = R"(
+        Clear all added accessory features.
+    )"
 
     static auto getRobotConnectionToggle = R"(
         Get the value of the GUI simulation/robot connection toggle.

@@ -38,7 +38,7 @@ void KinematicsGUIDataManager::setInverseProblemSolver(softrobotsinverse::solver
     m_inverseProblemSolver = solver;
 }
 
-void KinematicsGUIDataManager::addTCP(const std::string &label,
+void KinematicsGUIDataManager::addTCPTarget(const std::string &label,
                                       softrobots::behavior::SoftRobotsBaseConstraint::SPtr effector,
                                       const std::pair<sofa::core::BaseData*, bool>& min,
                                       const std::pair<sofa::core::BaseData*, bool>& max,
@@ -128,6 +128,21 @@ void KinematicsGUIDataManager::addAccessoryFeature(const std::string &accessoryL
     }
     else
         msg_error("addAccessoryFeature") << "Something went wrong. Expects a valid data as the third parameter.";
+}
+
+void KinematicsGUIDataManager::clearTCPTargets()
+{
+    m_effectorsGUIData.clear();
+}
+
+void KinematicsGUIDataManager::clearActuators()
+{
+    m_actuatorsGUIData.clear();
+}
+
+void KinematicsGUIDataManager::clearAccessoryFeatures()
+{
+    m_accessoriesFeatureGUIData.clear();
 }
 
 bool KinematicsGUIDataManager::hasInverseProblemSolver()

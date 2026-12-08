@@ -59,7 +59,7 @@ void moduleAddSimulationState(py::module &m)
             SOFA_UNUSED(description);
             SOFA_UNUSED(data);
 
-            msg_deprecated(m_a_name) << "SimulationState is deprecated and will be removed in a future release. Please use Sofa.ImGui.Dashboard instead.";
+            msg_deprecated(m_a_name) << "SimulationState is deprecated and will be removed in a future release. Please use Sofa.ImGui.DashboardWindow instead.";
         },
         "[DEPRECATED] Add a data to the SimulationState"
         );

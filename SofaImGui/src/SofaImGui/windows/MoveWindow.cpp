@@ -108,7 +108,8 @@ std::string MoveWindow::getDescription()
 void MoveWindow::onEndSimulationLoad()
 {
     if (m_kinematicsGUIDataManager->hasInverseProblemSolverAndTCP())
-        m_kinematicsGUIDataManager->getTCPGUIData()->getFreeInRotation(m_freeRoll, m_freePitch, m_freeYaw);
+        if (auto tcp=m_kinematicsGUIDataManager->getTCPGUIData())
+            tcp->getFreeInRotation(m_freeRoll, m_freePitch, m_freeYaw);
 }
 
 void MoveWindow::registerAndLoadWindowSettings()
@@ -464,16 +465,17 @@ void MoveWindow::showWeightOption(const int &index)
     float indentWidth = ImGui::GetFrameHeightWithSpacing() * 0.5 + ImGui::GetStyle().ItemSpacing.x;
     ImGui::Indent(indentWidth);
 
-    ImGui::AlignTextToFramePadding();
-    models::guidata::EffectorGUIData::SPtr TCPGUIData = m_kinematicsGUIDataManager->getTCPGUIData();
-    double w = TCPGUIData->getWeight(index);
-    ImGui::AlignTextToFramePadding();
-    ImGui::Text("Weight");
-    ImGui::SameLine();
-    ImGui::PushID(index);
-    if (sofaimgui::widgets::InputDouble("##Input ", &w))
-        TCPGUIData->setWeight(index, w);
-    ImGui::PopID();
+    if (models::guidata::EffectorGUIData::SPtr TCPGUIData = m_kinematicsGUIDataManager->getTCPGUIData())
+    {
+        double w = TCPGUIData->getWeight(index);
+        ImGui::AlignTextToFramePadding();
+        ImGui::Text("Weight");
+        ImGui::SameLine();
+        ImGui::PushID(index);
+        if (sofaimgui::widgets::InputDouble("##Input ", &w))
+            TCPGUIData->setWeight(index, w);
+        ImGui::PopID();
+    }
 
     ImGui::Unindent(indentWidth);
 }

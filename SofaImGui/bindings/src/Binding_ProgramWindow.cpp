@@ -39,6 +39,7 @@ SOFAPYTHON3_BIND_ATTRIBUTE_ERROR()
 
 /// Makes an alias for the pybind11 namespace to increase readability.
 namespace py { using namespace pybind11; }
+using namespace pybind11::literals;
 
 namespace sofaimgui::python3
 {
@@ -64,17 +65,21 @@ void moduleAddProgramWindow(py::module &m)
                 models::actions::Pick::maxOpeningDistance = maxOpeningDistance;
                 models::actions::Pick::distance = data;
             }
-        }, sofaimgui::python3::doc::programwindow::addGripper
+        }
+        , "data"_a, "minClosingDistance"_a, "maxClosingDistance"_a
+        , sofaimgui::python3::doc::programwindow::addGripper
         );
 
     m_a.def("setProgramFilename",
-        [engine](std::string filename)
+        [engine](const std::string& filename)
         {
             if (engine)
             {
                 engine->m_programWindow.saveProgramDirAndFilename(filename);
             }
-        }, sofaimgui::python3::doc::programwindow::setProgramFilename
+        }
+        , "filename"_a
+        , sofaimgui::python3::doc::programwindow::setProgramFilename
         );
 
     m_a.def("importProgram",
@@ -84,7 +89,7 @@ void moduleAddProgramWindow(py::module &m)
             {
                 engine->m_programWindow.saveProgramDirAndFilename(filename);
             }
-            msg_deprecated(m_a_name) << "Use setProgramFilename() instead.";
+            msg_deprecated(m_a_name) << "importProgram is deprecated, use setProgramFilename() instead.";
         }, sofaimgui::python3::doc::programwindow::importProgram
         );
 }
