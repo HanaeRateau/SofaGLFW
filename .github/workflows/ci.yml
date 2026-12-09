@@ -115,7 +115,7 @@ jobs:
       - name: Generate documentation
         id: docs
         if: ${{ contains(matrix.os, 'ubuntu') }}
-        uses: ./.github/actions/generate-docs
+        uses: ./src/.github/actions/generate-docs
         with:
           source-path: ${{ env.WORKSPACE_SRC_PATH }}
           build-path: ${{ env.WORKSPACE_BUILD_PATH }}
