@@ -112,18 +112,13 @@ jobs:
             ccache -s
           fi
 
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.x"
-
       - name: Generate documentation
-        shell: bash
+        id: docs
         if: ${{ matrix.os == 'windows-latest' }}
-        run: |
-          python -m pip install pydoc-markdown pybind11-stubgen
-          $WORKSPACE_SRC_PATH/doc/scripts/generate_python_stubs.sh Sofa.ImGui $WORKSPACE_SRC_PATH/doc/stubs --extra-pythonpath $WORKSPACE_BUILD_PATH/lib/python3/site-packages --extra-import Sofa.SofaConstraintSolver --extra-import Sofa.SoftRobots
-          $WORKSPACE_SRC_PATH/doc/scripts/generate_md_from_stubs.sh $WORKSPACE_SRC_PATH/doc/stubs/ Sofa.ImGui $WORKSPACE_SRC_PATH/doc/ $WORKSPACE_SRC_PATH/doc/scripts/pydoc-markdown-config.yml
-          sed -i '1s/.*/# SOFA Robotics Python Bindings/' $WORKSPACE_SRC_PATH/doc/doc_Sofa_ImGui.md
+        uses: ./.github/actions/generate-docs
+        with:
+          source-path: ${{ env.WORKSPACE_SRC_PATH }}
+          build-path: ${{ env.WORKSPACE_BUILD_PATH }}
 
       - name: Upload documentation artifact
         uses: actions/upload-artifact@v4.4.0
@@ -131,8 +126,8 @@ jobs:
         with:
           name: sofaimgui-doc
           path: |
-            ${{ env.WORKSPACE_SRC_PATH }}/doc/doc_Sofa_ImGui.md
-            ${{ env.WORKSPACE_SRC_PATH }}/doc/stubs/
+            ${{ steps.docs.outputs.markdown-path }}
+            ${{ steps.docs.outputs.stubs-path }}
           
       - name: Sanitize artifact name
         id: sanitize
