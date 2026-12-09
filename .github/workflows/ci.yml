@@ -114,7 +114,7 @@ jobs:
 
       - name: Generate documentation
         id: docs
-        if: ${{ matrix.os == 'windows-latest' }}
+        if: ${{ contains(matrix.os, 'ubuntu') }}
         uses: ./.github/actions/generate-docs
         with:
           source-path: ${{ env.WORKSPACE_SRC_PATH }}
@@ -122,7 +122,7 @@ jobs:
 
       - name: Upload documentation artifact
         uses: actions/upload-artifact@v4.4.0
-        if: ${{ matrix.os == 'windows-latest' }}
+        if: ${{ contains(matrix.os, 'ubuntu') }}
         with:
           name: sofaimgui-doc
           path: |
