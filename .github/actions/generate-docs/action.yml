@@ -35,11 +35,11 @@ runs:
         SOURCE_PATH: ${{ inputs.source-path }}
         BUILD_PATH: ${{ inputs.build-path }}
       run: |
-        "$SOURCE_PATH/doc/scripts/generate_python_stubs.sh" Sofa.ImGui "$SOURCE_PATH/doc/stubs" \
+        bash "$SOURCE_PATH/doc/scripts/generate_python_stubs.sh" Sofa.ImGui "$SOURCE_PATH/doc/stubs" \
           --extra-pythonpath "$BUILD_PATH/lib/python3/site-packages" \
           --extra-import Sofa.SofaConstraintSolver \
           --extra-import Sofa.SoftRobots
-        "$SOURCE_PATH/doc/scripts/generate_md_from_stubs.sh" "$SOURCE_PATH/doc/stubs/" Sofa.ImGui \
+        bash "$SOURCE_PATH/doc/scripts/generate_md_from_stubs.sh" "$SOURCE_PATH/doc/stubs/" Sofa.ImGui \
           "$SOURCE_PATH/doc/" "$SOURCE_PATH/doc/scripts/pydoc-markdown-config.yml"
         sed -i '1s/.*/# SOFA Robotics Python Bindings/' "$SOURCE_PATH/doc/doc_Sofa_ImGui.md"
         echo "stubs-path=$SOURCE_PATH/doc/stubs" >> "$GITHUB_OUTPUT"
