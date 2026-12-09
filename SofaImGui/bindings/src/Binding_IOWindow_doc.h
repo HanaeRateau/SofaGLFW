@@ -43,7 +43,7 @@ namespace sofaimgui::python3::doc::iowindow
 
     static auto addSubscribableData = R"(
         :::info[DEPRECATED]
-        Use `Sofa.ImGui.IOWindow.Input.addData` instead.
+        Use `IOWindow.Input.addData` instead.
         :::
         
         Add a data to subscribe to in the IO window.

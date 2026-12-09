@@ -41,8 +41,8 @@ namespace sofaimgui::python3::doc::dashboardwindow
         Parameters:
             label (str): The label for the data.
             data (object): The data to be added. It can be of various types such as int, float, list, etc.
-            min (object): The minimum value for the data.
-            max (object): The maximum value for the data.
+            min (object, optional): The minimum value for the data. Default is None.
+            max (object, optional): The maximum value for the data. Default is None.
             group (str, optional): The group to which the data belongs. Default is an empty string.
             help (str, optional): Help text for the data. Default is an empty string.
             type (str, optional): The type of the data. Default is "double".

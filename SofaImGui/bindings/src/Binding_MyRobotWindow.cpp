@@ -83,16 +83,15 @@ std::vector<std::string> listAvailablePortsCallback(const py::object& instance, 
 
 void moduleAddMyRobotWindow(py::module &m)
 {
-    m.doc() = sofaimgui::python3::doc::myrobotwindow::MyRobotWindow;
-
     ImGuiGUI* gui = ImGuiGUI::getGUI();
     std::shared_ptr<ImGuiGUIEngine> engine = gui? gui->getGUIEngine() : nullptr;
-
+    
     //************************
 	// MyRobotWindow submodule
 	//************************
     auto m_a = m.def_submodule("MyRobotWindow", "");
 	std::string m_a_name = py::str(m_a.attr("__name__"));
+    m_a.doc() = sofaimgui::python3::doc::myrobotwindow::MyRobotWindow;
 
     m_a.def("addInformation",
         [engine, m_a_name](const std::string &description, py::object data)

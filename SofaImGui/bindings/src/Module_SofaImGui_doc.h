@@ -23,7 +23,7 @@
 namespace sofaimgui::python3::doc
 {
     static auto SofaImGui = R"(
-        Sofa.ImGui is a Python module that provides bindings for the ImGui library within the SOFA framework. 
+        Sofa.ImGui is a Python module that provides Python bindings for the SOFA Robotics GUI. 
         It allows users to set up the GUI from their SOFA Python scene.
         It is divided into several submodules, each corresponding to a specific window or functionality within the GUI.
 

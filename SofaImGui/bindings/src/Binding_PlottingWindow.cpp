@@ -47,13 +47,12 @@ namespace sofaimgui::python3
 
 void moduleAddPlottingWindow(py::module &m)
 {
-    m.doc() = sofaimgui::python3::doc::plottingwindow::PlottingWindow;
-
     ImGuiGUI* gui = ImGuiGUI::getGUI();
     std::shared_ptr<ImGuiGUIEngine> engine = gui? gui->getGUIEngine() : nullptr;
-
+    
     auto m_a = m.def_submodule("PlottingWindow", "");
     auto m_a_name = py::str(m_a.attr("__name__"));
+    m_a.doc() = sofaimgui::python3::doc::plottingwindow::PlottingWindow;
 
     m_a.def("addData",
         [engine, m_a_name](const std::string &label, py::object data, std::string type, const int& subplotIndex)

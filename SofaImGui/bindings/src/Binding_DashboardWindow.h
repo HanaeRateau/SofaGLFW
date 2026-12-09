@@ -23,8 +23,17 @@
 #include <SofaImGui/config.h>
 #include <pybind11/pybind11.h>
 
+#include <SofaImGui/ImGuiGUIEngine.h>
+
 namespace sofaimgui::python3 {
 
+void addData(std::shared_ptr<ImGuiGUIEngine> engine,
+                const std::string& label,
+                pybind11::object data,
+                pybind11::object min, pybind11::object max,
+                const std::string& group,
+                const std::string& help,
+                std::string type);
 void moduleAddDashboardWindow(pybind11::module &m);
 
 } /// namespace 

@@ -50,6 +50,8 @@ void moduleAddMoveWindow(py::module &m)
 
     auto m_a = m.def_submodule("MoveWindow", "");
     std::string m_a_name = py::str(m_a.attr("__name__"));
+    m_a.doc() = sofaimgui::python3::doc::movewindow::MoveWindow;
+
     m_a.def("setTCPDescription",
             [m_a_name](const std::string &positionDescription, const std::string &rotationDescription)
             {

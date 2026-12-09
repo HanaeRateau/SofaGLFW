@@ -46,13 +46,12 @@ namespace sofaimgui::python3
 
 void moduleAddProgramWindow(py::module &m)
 {
-    m.doc() = sofaimgui::python3::doc::programwindow::ProgramWindow;
-    
     ImGuiGUI* gui = ImGuiGUI::getGUI();
     std::shared_ptr<ImGuiGUIEngine> engine = gui? gui->getGUIEngine() : nullptr;
-
+    
     auto m_a = m.def_submodule("ProgramWindow", "");
     std::string m_a_name = py::str(m_a.attr("__name__"));
+    m_a.doc() = sofaimgui::python3::doc::programwindow::ProgramWindow;
 
     m_a.def("addGripper",
         [engine](sofa::core::BaseData* data,

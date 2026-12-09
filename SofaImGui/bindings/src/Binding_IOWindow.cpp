@@ -58,12 +58,12 @@ namespace sofaimgui::python3
 void moduleAddIOWindow(py::module &m)
 {
 
-    m.doc() = sofaimgui::python3::doc::iowindow::IOWindow;
-
+    
     ImGuiGUI* gui = ImGuiGUI::getGUI();
     std::shared_ptr<ImGuiGUIEngine> engine = gui? gui->getGUIEngine() : nullptr;
-
+    
     auto m_a = m.def_submodule("IOWindow", "");
+    m_a.doc() = sofaimgui::python3::doc::iowindow::IOWindow;
     auto m_a_input = m_a.def_submodule("Input", "");
     auto m_a_output = m_a.def_submodule("Output", "");
     std::string m_a_name = py::str(m_a.attr("__name__"));

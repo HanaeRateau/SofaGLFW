@@ -24,7 +24,8 @@ namespace sofaimgui::python3::doc::movewindow
 {
         static auto MoveWindow = R"(
         :::info[DEPRECATED]
-        MoveWindow is deprecated and will be removed in future versions. Use Sofa.ImGui.addTCP, Sofa.ImGui.addActuator, and Sofa.ImGui.addAccessoryFeature instead.
+        MoveWindow is deprecated and will be removed in future versions. 
+        Use `Sofa.ImGui.addTCP`, `Sofa.ImGui.addActuator`, and `Sofa.ImGui.addAccessoryFeature` instead.
         :::
 
         MoveWindow is a submodule of the Sofa.ImGui module that provides bindings for the Move window within the SOFA framework.
@@ -52,7 +53,7 @@ namespace sofaimgui::python3::doc::movewindow
 
         static auto setTCPDescription = R"(
             :::info[DEPRECATED] 
-            Use Sofa.ImGui.addTCP() instead.
+            Use `Sofa.ImGui.addTCP` instead.
             :::
             
             Set the description displayed on the GUI(positionDescription, rotationDescription). 
@@ -63,7 +64,7 @@ namespace sofaimgui::python3::doc::movewindow
 
         static auto setTCPLimits = R"(
             :::info[DEPRECATED] 
-            Use Sofa.ImGui.addTCP() instead.
+            Use `Sofa.ImGui.addTCP` instead.
             :::
             
             Set the sliders limits for the TCP.
@@ -77,7 +78,7 @@ namespace sofaimgui::python3::doc::movewindow
 
         static auto setActuatorsDescription = R"(
             :::info[DEPRECATED] 
-            Use Sofa.ImGui.addActuator() instead.
+            Use `Sofa.ImGui.addActuator` instead.
             :::
             
             Set the description displayed on the GUI. 
@@ -89,7 +90,7 @@ namespace sofaimgui::python3::doc::movewindow
 
         static auto setActuatorsLimits = R"(
             :::info[DEPRECATED] 
-            Use Sofa.ImGui.addActuator() instead.
+            Use `Sofa.ImGui.addActuator` instead.
             :::
             
             Set the sliders limits for the actuator number 'id'.
@@ -101,7 +102,7 @@ namespace sofaimgui::python3::doc::movewindow
 
         static auto setActuatorLimits = R"(
             :::info[DEPRECATED] 
-            Use Sofa.ImGui.addActuator() instead.
+            Use `Sofa.ImGui.addActuator` instead.
             :::
             
             Set the sliders limits for the actuator number 'id'.
@@ -114,7 +115,7 @@ namespace sofaimgui::python3::doc::movewindow
 
         static auto setActuators = R"(
             :::info[DEPRECATED] 
-            Use Sofa.ImGui.addActuator() instead.
+            Use `Sofa.ImGui.addActuator` instead.
             :::
             
             Set the actuators to be displayed on the GUI.
@@ -127,7 +128,7 @@ namespace sofaimgui::python3::doc::movewindow
 
         static auto addAccessory = R"(
             :::info[DEPRECATED] 
-            Use Sofa.ImGui.addAccessoryFeature() instead.
+            Use `Sofa.ImGui.addAccessoryFeature` instead.
             :::
             
             Add an accessory (e.g. gripper) to the Move, Program or IO windows.

@@ -74,12 +74,12 @@ namespace sofaimgui::python3
 
 void moduleAddDashboardWindow(py::module &m)
 {
-    m.doc() = sofaimgui::python3::doc::dashboardwindow::DashboardWindow;
-
+    
     ImGuiGUI* gui = ImGuiGUI::getGUI();
     std::shared_ptr<ImGuiGUIEngine> engine = gui? gui->getGUIEngine() : nullptr;
-
+    
     auto m_a = m.def_submodule("DashboardWindow", "");
+    m_a.doc() = sofaimgui::python3::doc::dashboardwindow::DashboardWindow;
 
     m_a.def("addData",
         [engine](const std::string& label, py::object data, py::object min, py::object max, std::string group, std::string help, std::string type)
