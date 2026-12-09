@@ -22,80 +22,82 @@
 
 namespace sofaimgui::python3::doc::iowindow
 {
-    static auto IOWindow = R"(
-        The IOWindow submodule of the Sofa.ImGui module provides functions to add data to the IOWindow of the GUI.
-        It allows users to add data that can be subscribed to or published from the IOWindow. 
+static auto IOWindow = R"(
+    The IOWindow submodule of the Sofa.ImGui module provides functions to add data to the IOWindow of the GUI.
+    It allows users to add data that can be subscribed to or published from the IOWindow. 
 
-        Usage:
-        ```python
-            import Sofa.ImGui as MyGui
-            
-            # Add a data to subscribe to in the IO window.
-            MyGui.IOWindow.Input.addData(label1, data1)
-
-            # Add a data to publish from the IO window.
-            MyGui.IOWindow.Output.addData(label2, data2)
-
-            # Add a data to subscribe to and publish from the IO window.
-            MyGui.IOWindow.addData(label3, data3)
-        ```
-    )";
-
-    static auto addSubscribableData = R"(
-        :::info[DEPRECATED]
-        Use `IOWindow.Input.addData` instead.
-        :::
+    Usage:
+    ```python
+        import Sofa.ImGui as MyGui
         
-        Add a data to subscribe to in the IO window.
+        # Add a data to subscribe to in the IO window.
+        MyGui.IOWindow.Input.addData(label1, data1)
 
-        Parameters:
-            label (str): The label for the data.
-            data (object): The data to be subscribed to.
-            min (object, optional): The minimum value for the data. Default is None.
-            max (object, optional): The maximum value for the data. Default is None.
-            group (str, optional): The group to which the data belongs. Default is an empty string.
-            help (str, optional): Help text for the data. Default is an empty string.
-            type (str, optional): The type of the data. Default is "double".
-    )";
+        # Add a data to publish from the IO window.
+        MyGui.IOWindow.Output.addData(label2, data2)
 
-    static auto outputAddData = R"(
-        Add a data to publish from the IO window.
+        # Add a data to subscribe to and publish from the IO window.
+        MyGui.IOWindow.addData(label3, data3)
+    ```
+)";
 
-        Parameters:
-            label (str): The label for the data.
-            data (object): The data to be published.
-            min (object, optional): The minimum value for the data. Default is None.
-            max (object, optional): The maximum value for the data. Default is None.
-            group (str, optional): The group to which the data belongs. Default is an empty string.
-            help (str, optional): Help text for the data. Default is an empty string.
-            type (str, optional): The type of the data. Default is "double".
-    )";
+static auto addSubscribableData = R"(
+    :::info[DEPRECATED]
 
-    static auto inputAddData = R"(
-        Add a data to subscribe to in the IO window.
+    Use `IOWindow.Input.addData` instead.
 
-        Parameters:
-            label (str): The label for the data.
-            data (object): The data to be subscribed to.
-            min (object, optional): The minimum value for the data. Default is None.
-            max (object, optional): The maximum value for the data. Default is None.
-            group (str, optional): The group to which the data belongs. Default is an empty string.
-            help (str, optional): Help text for the data. Default is an empty string.
-            type (str, optional): The type of the data. Default is "double".
-    )";
+    :::
+    
+    Add a data to subscribe to in the IO window.
 
-    static auto addData = R"(
-        Add a data to subscribe to and publish from the IO window.
+    Parameters:
+        label (str): The label for the data.
+        data (object): The data to be subscribed to.
+        min (object, optional): The minimum value for the data. Default is None.
+        max (object, optional): The maximum value for the data. Default is None.
+        group (str, optional): The group to which the data belongs. Default is an empty string.
+        help (str, optional): Help text for the data. Default is an empty string.
+        type (str, optional): The type of the data. Default is "double".
+)";
 
-        Parameters:
-            label (str): The label for the data.
-            data (object): The data to be subscribed to and published from.
-            min (object, optional): The minimum value for the data. Default is None.
-            max (object, optional): The maximum value for the data. Default is None.
-            group (str, optional): The group to which the data belongs. Default is an empty string.
-            help (str, optional): Help text for the data. Default is an empty string.
-            type (str, optional): The type of the data. Default is "double".
-    )";
+static auto outputAddData = R"(
+    Add a data to publish from the IO window.
+
+    Parameters:
+        label (str): The label for the data.
+        data (object): The data to be published.
+        min (object, optional): The minimum value for the data. Default is None.
+        max (object, optional): The maximum value for the data. Default is None.
+        group (str, optional): The group to which the data belongs. Default is an empty string.
+        help (str, optional): Help text for the data. Default is an empty string.
+        type (str, optional): The type of the data. Default is "double".
+)";
+
+static auto inputAddData = R"(
+    Add a data to subscribe to in the IO window.
+
+    Parameters:
+        label (str): The label for the data.
+        data (object): The data to be subscribed to.
+        min (object, optional): The minimum value for the data. Default is None.
+        max (object, optional): The maximum value for the data. Default is None.
+        group (str, optional): The group to which the data belongs. Default is an empty string.
+        help (str, optional): Help text for the data. Default is an empty string.
+        type (str, optional): The type of the data. Default is "double".
+)";
+
+static auto addData = R"(
+    Add a data to subscribe to and publish from the IO window.
+
+    Parameters:
+        label (str): The label for the data.
+        data (object): The data to be subscribed to and published from.
+        min (object, optional): The minimum value for the data. Default is None.
+        max (object, optional): The maximum value for the data. Default is None.
+        group (str, optional): The group to which the data belongs. Default is an empty string.
+        help (str, optional): Help text for the data. Default is an empty string.
+        type (str, optional): The type of the data. Default is "double".
+)";
 }
 
 

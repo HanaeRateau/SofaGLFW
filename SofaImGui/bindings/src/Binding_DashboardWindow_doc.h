@@ -22,31 +22,31 @@
 
 namespace sofaimgui::python3::doc::dashboardwindow
 {
-    static auto DashboardWindow = R"(
-        The DashboardWindow is a window in the GUI that allows users to add data for display and monitoring. 
-        It provides methods to add data, clear data, and manage the display of data in the window.
+static auto DashboardWindow = R"(
+    The DashboardWindow is a window in the GUI that allows users to add data for display and monitoring. 
+    It provides methods to add data, clear data, and manage the display of data in the window.
 
-        Usage:
-        ```python
-            import Sofa.ImGui as MyGui
-            
-            # Add data to the DashboardWindow.
-            MyGui.DashboardWindow.addData(label, data, min, max, group, help, type)
-        ```
-    )";
+    Usage:
+    ```python
+        import Sofa.ImGui as MyGui
+        
+        # Add data to the DashboardWindow.
+        MyGui.DashboardWindow.addData(label, data, min, max, group, help, type)
+    ```
+)";
 
-    static auto addData = R"(
-        Add data to the DashboardWindow. 
+static auto addData = R"(
+    Add data to the DashboardWindow. 
 
-        Parameters:
-            label (str): The label for the data.
-            data (object): The data to be added. It can be of various types such as int, float, list, etc.
-            min (object, optional): The minimum value for the data. Default is None.
-            max (object, optional): The maximum value for the data. Default is None.
-            group (str, optional): The group to which the data belongs. Default is an empty string.
-            help (str, optional): Help text for the data. Default is an empty string.
-            type (str, optional): The type of the data. Default is "double".
-    )";
+    Parameters:
+        label (str): The label for the data.
+        data (object): The data to be added. It can be of various types such as int, float, list, etc.
+        min (object, optional): The minimum value for the data. Default is None.
+        max (object, optional): The maximum value for the data. Default is None.
+        group (str, optional): The group to which the data belongs. Default is an empty string.
+        help (str, optional): Help text for the data. Default is an empty string.
+        type (str, optional): The type of the data. Default is "double".
+)";
 }
 
 

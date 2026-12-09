@@ -61,14 +61,9 @@ void moduleAddSimulationState(py::module &m)
             SOFA_UNUSED(description);
             SOFA_UNUSED(data);
 
-            msg_deprecated(m_a_name) << "SimulationState is deprecated and will be removed in a future release. Please use Sofa.ImGui.DashboardWindow instead.";
-
-            if (engine)
-            {
-                addData(engine, description, data, py::none(), py::none(), group, "", "double");
-            }
+            msg_warning(m_a_name) << "SimulationState has been removed. Please use the corresponding Sofa.ImGui module. See the documentation for more information.";
         }
-        , sofaimgui::python3::doc::simulationstate::addData
+        , sofaimgui::python3::doc::simulationstate::SimulationState
         );
 
 }

@@ -22,37 +22,15 @@
 
 namespace sofaimgui::python3::doc::simulationstate
 {
-    static auto SimulationState = R"(
-        :::info[DEPRECATED]
-        SimulationState is deprecated and will be removed in future versions.
-        Use `Sofa.ImGui.DashboardWindow` instead.
-        :::
+static auto SimulationState = R"(
+    :::warning[REMOVED]
 
-        The SimulationState submodule of the Sofa.ImGui module provides functions to add data to the SimulationState pane of the GUI.
-        It allows users to add data that can be subscribed to or published from the SimulationState pane. 
-
-        Usage:
-        ```python
-            import Sofa.ImGui as MyGui
-            
-            # Add a data to subscribe to in the SimulationState pane.
-            MyGui.SimulationState.addData(group, description, data)
-        ```
-    )";
-
-    static auto addData =
-        R"(
-            :::info[DEPRECATED]
-            Use `Sofa.ImGui.DashboardWindow.addData` instead.
-            :::
-
-            Add data to the SimulationState pane of the GUI.
-
-            Parameters:
-                group (str): The group to which the data belongs.
-                description (str): A description of the data.
-                data (object): The data to be added. It can be of various types such as int, float, list, etc.
-        )";
+    SimulationState submodule has been removed.
+    See the documentation for the corresponding Sofa.ImGui module adapted to your needs. 
+    
+    :::
+    
+)";
 }
 
 
