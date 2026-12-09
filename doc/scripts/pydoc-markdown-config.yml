@@ -1,0 +1,33 @@
+loaders:
+  - type: python
+
+processors:
+  - type: filter
+    skip_empty_modules: true
+    exclude_private: true
+    exclude_special: false
+  - type: smart
+  - type: crossref
+
+renderer:
+  type: markdown
+  descriptive_class_title: "$ Class"
+  descriptive_module_title: false
+  render_page_title: true
+  render_module_header: true
+  add_module_prefix: true
+  add_full_prefix: false
+  insert_header_anchors: false
+  classdef_code_block: true
+  signature_code_block: true
+  signature_in_header: false
+  code_headers: false
+  use_fixed_header_levels: true
+  render_toc: false
+  toc_maxdepth: 4
+  header_level_by_type:
+    Module: 2
+    Class: 2
+    Method: 3
+    Function: 3
+    Data: 3
