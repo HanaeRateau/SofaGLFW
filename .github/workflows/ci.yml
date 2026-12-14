@@ -68,6 +68,11 @@ jobs:
           
           echo "SoftRobots_DIR=$GITHUB_WORKSPACE/sofa/plugins/SoftRobots/lib/cmake/SoftRobots" | tee -a $GITHUB_ENV
           echo "SoftRobots.Inverse_DIR=$GITHUB_WORKSPACE/sofa/plugins/SoftRobots.Inverse/lib/cmake/SoftRobots.Inverse" | tee -a $GITHUB_ENV
+
+          ls -la $GITHUB_WORKSPACE/sofa/
+          ls -la $GITHUB_WORKSPACE/sofa/plugins/
+          ls -la $GITHUB_WORKSPACE/sofa/plugins/lib/
+          ls -la $GITHUB_WORKSPACE/sofa/plugins/lib/cmake/
       
           if [[ "$RUNNER_OS" == "Linux" ]]; then
             sudo apt-get update
