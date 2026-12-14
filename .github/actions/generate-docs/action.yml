@@ -36,7 +36,7 @@ runs:
         BUILD_PATH: ${{ inputs.build-path }}
       run: |
         bash "$SOURCE_PATH/doc/scripts/generate_python_stubs.sh" Sofa.ImGui "$SOURCE_PATH/doc/stubs" \
-          --extra-pythonpath "$BUILD_PATH/lib/python3/site-packages" \
+          --extra-pythonpath "$BUILD_PATH/plugins/SofaPython3/lib/python3/site-packages" \
           --extra-import Sofa.SofaConstraintSolver \
           --extra-import Sofa.SoftRobots
         bash "$SOURCE_PATH/doc/scripts/generate_md_from_stubs.sh" "$SOURCE_PATH/doc/stubs/" Sofa.ImGui \
