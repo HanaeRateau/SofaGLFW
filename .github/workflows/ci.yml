@@ -88,6 +88,11 @@ jobs:
       - name: Build and install
         shell: bash
         run: |
+          echo "---${{ env.SoftRobots_DIR }}---"
+          ls -la ${{ env.SoftRobots_DIR }}
+          echo "---${{ env.SoftRobots.Inverse_DIR }}---"
+          ls -la ${{ env.SoftRobots.Inverse_DIR }}
+          
           if [[ "$RUNNER_OS" == "Windows" ]]; then
             cmd //c "${{ steps.sofa.outputs.vs_vsdevcmd }} \
               && cd /d $WORKSPACE_BUILD_PATH \
