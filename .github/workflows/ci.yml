@@ -65,6 +65,13 @@ jobs:
         shell: bash
         run: |
           cmake --version 
+          
+          echo "SoftRobots_ROOT=$GITHUB_WORKSPACE/plugins/SoftRobots/" | tee -a $GITHUB_ENV
+          echo "SoftRobots_DIR=$SoftRobots_ROOT/lib/cmake/SoftRobots" | tee -a $GITHUB_ENV
+
+          echo "SoftRobots.Inverse_ROOT=$GITHUB_WORKSPACE/plugins/SoftRobots.Inverse/" | tee -a $GITHUB_ENV
+          echo "SoftRobots.Inverse_DIR=$SoftRobots_ROOT/lib/cmake/SoftRobots.Inverse" | tee -a $GITHUB_ENV
+      
           if [[ "$RUNNER_OS" == "Linux" ]]; then
             sudo apt-get update
             sudo apt-get -qq install xorg-dev libgtk-3-dev
