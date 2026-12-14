@@ -25,36 +25,36 @@ jobs:
         with:
           sofa_root: ${{ github.workspace }}/sofa
           sofa_version: ${{ matrix.sofa_branch }}
-          sofa_scope: 'standard'     
+          sofa_scope: 'full'     
 
-      - name: Install SoftRobots
-        shell: bash
-        run: |
-          SoftRobots_ROOT="$GITHUB_WORKSPACE/SoftRobots"
-          mkdir -p "${{ runner.temp }}/sr_tmp/zip" "${{ runner.temp }}/sr_tmp/binaries" "$SoftRobots_ROOT"
-          url="https://github.com/SofaDefrost/SoftRobots/releases/download"
-          url="${url}/release-${{ matrix.sofa_branch }}/SoftRobots_${{ matrix.sofa_branch }}_for-SOFA-${{ matrix.sofa_branch }}_${{ runner.os }}.zip"
-          echo "Getting SoftRobots from $url"
-          curl --output "${{ runner.temp }}/sr_tmp/SoftRobots.zip" -L $url
-          unzip -qq "${{ runner.temp }}/sr_tmp/SoftRobots.zip" -d "${{ runner.temp }}/sr_tmp/binaries"
-          mv "${{ runner.temp }}"/sr_tmp/binaries/SoftRobots_*/* "$SoftRobots_ROOT"
-          echo "SoftRobots_ROOT=$SoftRobots_ROOT" | tee -a $GITHUB_ENV
-          echo "SoftRobots_DIR=$SoftRobots_ROOT/lib/cmake/SoftRobots" | tee -a $GITHUB_ENV
+      # - name: Install SoftRobots
+      #   shell: bash
+      #   run: |
+      #     SoftRobots_ROOT="$GITHUB_WORKSPACE/SoftRobots"
+      #     mkdir -p "${{ runner.temp }}/sr_tmp/zip" "${{ runner.temp }}/sr_tmp/binaries" "$SoftRobots_ROOT"
+      #     url="https://github.com/SofaDefrost/SoftRobots/releases/download"
+      #     url="${url}/release-${{ matrix.sofa_branch }}/SoftRobots_${{ matrix.sofa_branch }}_for-SOFA-${{ matrix.sofa_branch }}_${{ runner.os }}.zip"
+      #     echo "Getting SoftRobots from $url"
+      #     curl --output "${{ runner.temp }}/sr_tmp/SoftRobots.zip" -L $url
+      #     unzip -qq "${{ runner.temp }}/sr_tmp/SoftRobots.zip" -d "${{ runner.temp }}/sr_tmp/binaries"
+      #     mv "${{ runner.temp }}"/sr_tmp/binaries/SoftRobots_*/* "$SoftRobots_ROOT"
+      #     echo "SoftRobots_ROOT=$SoftRobots_ROOT" | tee -a $GITHUB_ENV
+      #     echo "SoftRobots_DIR=$SoftRobots_ROOT/lib/cmake/SoftRobots" | tee -a $GITHUB_ENV
 
-      - name: Install SoftRobots.Inverse
-        shell: bash
-        run: |
-          SoftRobotsInverse_ROOT="$GITHUB_WORKSPACE/SoftRobots.Inverse"
-          mkdir -p "${{ runner.temp }}/sri_tmp/zip" "${{ runner.temp }}/sri_tmp/binaries" "$SoftRobotsInverse_ROOT"
-          url="https://github.com/SofaDefrost/SoftRobots.Inverse/releases/download"
-          url="${url}/release-main/SoftRobots.Inverse_main_for-SOFA-${{ matrix.sofa_branch }}_${{ runner.os }}.zip"
-          echo "Getting SoftRobots.Inverse from $url"
-          curl --output "${{ runner.temp }}/sri_tmp/SoftRobots.Inverse.zip" -L $url
-          unzip -qq "${{ runner.temp }}/sri_tmp/SoftRobots.Inverse.zip" -d "${{ runner.temp }}/sri_tmp/binaries"
-          mv "${{ runner.temp }}"/sri_tmp/binaries/SoftRobots.Inverse_*/* "$SoftRobotsInverse_ROOT"
-          echo "SoftRobotsInverse_ROOT=$SoftRobotsInverse_ROOT" | tee -a $GITHUB_ENV
-          env "SoftRobots.Inverse_DIR=$SoftRobotsInverse_ROOT/lib/cmake/SoftRobots.Inverse" | grep Inverse_DIR | tee -a $GITHUB_ENV
-          echo "libqpOASES_DIR=$SoftRobotsInverse_ROOT/lib/cmake/libqpOASES" | tee -a $GITHUB_ENV
+      # - name: Install SoftRobots.Inverse
+      #   shell: bash
+      #   run: |
+      #     SoftRobotsInverse_ROOT="$GITHUB_WORKSPACE/SoftRobots.Inverse"
+      #     mkdir -p "${{ runner.temp }}/sri_tmp/zip" "${{ runner.temp }}/sri_tmp/binaries" "$SoftRobotsInverse_ROOT"
+      #     url="https://github.com/SofaDefrost/SoftRobots.Inverse/releases/download"
+      #     url="${url}/release-main/SoftRobots.Inverse_main_for-SOFA-${{ matrix.sofa_branch }}_${{ runner.os }}.zip"
+      #     echo "Getting SoftRobots.Inverse from $url"
+      #     curl --output "${{ runner.temp }}/sri_tmp/SoftRobots.Inverse.zip" -L $url
+      #     unzip -qq "${{ runner.temp }}/sri_tmp/SoftRobots.Inverse.zip" -d "${{ runner.temp }}/sri_tmp/binaries"
+      #     mv "${{ runner.temp }}"/sri_tmp/binaries/SoftRobots.Inverse_*/* "$SoftRobotsInverse_ROOT"
+      #     echo "SoftRobotsInverse_ROOT=$SoftRobotsInverse_ROOT" | tee -a $GITHUB_ENV
+      #     env "SoftRobots.Inverse_DIR=$SoftRobotsInverse_ROOT/lib/cmake/SoftRobots.Inverse" | grep Inverse_DIR | tee -a $GITHUB_ENV
+      #     echo "libqpOASES_DIR=$SoftRobotsInverse_ROOT/lib/cmake/libqpOASES" | tee -a $GITHUB_ENV
 
       - name: Checkout source code
         uses: actions/checkout@v2
