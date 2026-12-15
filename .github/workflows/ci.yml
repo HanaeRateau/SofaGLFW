@@ -121,8 +121,14 @@ jobs:
 
           echo "${{ env.WORKSPACE_BUILD_PATH }}"
           ls -la "${{ env.WORKSPACE_BUILD_PATH }}/"
-          ls -la "${{ env.WORKSPACE_BUILD_PATH }}/lib/"
-          ls -la "${{ env.WORKSPACE_BUILD_PATH }}/lib/python3/"
+          ls -la "${{ env.WORKSPACE_BUILD_PATH }}/lib/python3/site-packages"
+
+          echo "${{ env.WORKSPACE_BUILD_PATH }}/SofaImGui"
+          ls -la "${{ env.WORKSPACE_BUILD_PATH }}/SofaImGui"
+          ls -la "${{ env.WORKSPACE_BUILD_PATH }}/SofaImGui/lib"
+          ls -la "${{ env.WORKSPACE_BUILD_PATH }}/SofaImGui/lib/python3/"
+          ls -la "${{ env.WORKSPACE_BUILD_PATH }}/SofaImGui/lib/python3/site-packages"
+          
 
       - name: Generate documentation
         id: docs
@@ -131,7 +137,7 @@ jobs:
         with:
           source-path: ${{ env.WORKSPACE_SRC_PATH }}
           build-path: ${{ env.WORKSPACE_BUILD_PATH }}
-          extra-pythonpath: "${{ env.WORKSPACE_BUILD_PATH }}/lib/python3/site-packages:\
+          extra-pythonpath: "${{ env.WORKSPACE_BUILD_PATH }}/SofaImGui/lib/python3/site-packages:\
             ${{ github.workspace }}/sofa/plugins/SofaPython3/lib/python3/site-packages:\
             ${{ env.SoftRobots_ROOT }}/lib/python3/site-packages:\
             ${{ env.SoftRobotsInverse_ROOT }}/lib/python3/site-packages"
