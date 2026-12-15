@@ -84,6 +84,15 @@ jobs:
       - name: Build and install
         shell: bash
         run: |
+          echo "${{ github.workspace }}/sofa/plugins/SofaPython3/lib/python3/site-packages"
+          ls -la "${{ github.workspace }}/sofa/plugins/SofaPython3/lib/python3/site-packages"
+          echo "${{ github.workspace }}/sofa/plugins/SofaPython3/lib/python3/site-packages"
+          ls -la "${{ github.workspace }}/sofa/plugins/SofaPython3/lib/python3/site-packages"
+          echo "${{ env.SoftRobots_ROOT }}/lib/python3/site-packages"
+          ls -la "${{ env.SoftRobots_ROOT }}/lib/python3/site-packages"
+          echo "${{ env.SoftRobotsInverse_ROOT }}/lib/python3/site-packages"
+          ls -la "${{ env.SoftRobotsInverse_ROOT }}/lib/python3/site-packages"
+        
           if [[ "$RUNNER_OS" == "Windows" ]]; then
             cmd //c "${{ steps.sofa.outputs.vs_vsdevcmd }} \
               && cd /d $WORKSPACE_BUILD_PATH \
