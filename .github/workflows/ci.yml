@@ -134,6 +134,7 @@ jobs:
             ${{ env.WORKSPACE_INSTALL_PATH }}
 
       - name: Copy to artifact path
+        shell: bash
         run: |
           [ -d "${{ env.WORKSPACE_ARTIFACT_PATH }}" ] || mkdir -p "${{ env.WORKSPACE_ARTIFACT_PATH }}"
           cp -r "${{ env.WORKSPACE_INSTALL_PATH }}"/. "${{ env.WORKSPACE_ARTIFACT_PATH }}"/
