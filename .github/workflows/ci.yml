@@ -135,7 +135,7 @@ jobs:
 
       - name: Copy to artifact path
         run: |
-          mkdir -p "${{ env.WORKSPACE_ARTIFACT_PATH }}"
+          [ -d "${{ env.WORKSPACE_ARTIFACT_PATH }}" ] || mkdir -p "${{ env.WORKSPACE_ARTIFACT_PATH }}"
           cp -r "${{ env.WORKSPACE_INSTALL_PATH }}"/. "${{ env.WORKSPACE_ARTIFACT_PATH }}"/
 
       - name: Set env vars for tests
