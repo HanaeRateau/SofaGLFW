@@ -23,8 +23,7 @@
 namespace sofaimgui::python3::doc::dashboardwindow
 {
 static auto DashboardWindow = R"(
-    The DashboardWindow is a window in the GUI that allows users to add data for display and monitoring. 
-    It provides methods to add data, clear data, and manage the display of data in the window.
+    The DashboardWindow is a window in the GUI that allows users to display and monitor data. This sub-module allows to set up this window.
 
     Usage:
     ```python
