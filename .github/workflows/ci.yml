@@ -84,8 +84,8 @@ jobs:
       - name: Build and install
         shell: bash
         run: |
-          echo "${{ github.workspace }}/sofa/plugins/SofaPython3/lib/python3/site-packages"
-          ls -la "${{ github.workspace }}/sofa/plugins/SofaPython3/lib/python3/site-packages"
+          echo "${{ env.WORKSPACE_BUILD_PATH }}/lib/python3/site-packages"
+          ls -la "${{ env.WORKSPACE_BUILD_PATH }}/lib/python3/site-packages"
           echo "${{ github.workspace }}/sofa/plugins/SofaPython3/lib/python3/site-packages"
           ls -la "${{ github.workspace }}/sofa/plugins/SofaPython3/lib/python3/site-packages"
           echo "${{ env.SoftRobots_ROOT }}/lib/python3/site-packages"
@@ -128,7 +128,10 @@ jobs:
         with:
           source-path: ${{ env.WORKSPACE_SRC_PATH }}
           build-path: ${{ env.WORKSPACE_BUILD_PATH }}
-          extra-pythonpath: "${{ github.workspace }}/sofa/plugins/SofaPython3/lib/python3/site-packages:${{ env.SoftRobots_ROOT }}/lib/python3/site-packages:${{ env.SoftRobotsInverse_ROOT }}/lib/python3/site-packages"
+          extra-pythonpath: "${{ env.WORKSPACE_BUILD_PATH }}/lib/python3/site-packages:\
+            ${{ github.workspace }}/sofa/plugins/SofaPython3/lib/python3/site-packages:\
+            ${{ env.SoftRobots_ROOT }}/lib/python3/site-packages:\
+            ${{ env.SoftRobotsInverse_ROOT }}/lib/python3/site-packages"
 
       - name: Upload documentation artifact
         uses: actions/upload-artifact@v4.4.0
