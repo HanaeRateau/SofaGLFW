@@ -84,12 +84,6 @@ jobs:
       - name: Build and install
         shell: bash
         run: |
-          echo "${{ github.workspace }}/sofa/plugins/SofaPython3/lib/python3/site-packages"
-          ls -la "${{ github.workspace }}/sofa/plugins/SofaPython3/lib/python3/site-packages"
-          echo "${{ env.SoftRobots_ROOT }}/lib/python3/site-packages/Sofa"
-          ls -la "${{ env.SoftRobots_ROOT }}/lib/python3/site-packages/Sofa"
-          echo "${{ env.SoftRobotsInverse_ROOT }}/lib/python3/site-packages/Sofa"
-          ls -la "${{ env.SoftRobotsInverse_ROOT }}/lib/python3/site-packages/Sofa"
         
           if [[ "$RUNNER_OS" == "Windows" ]]; then
             cmd //c "${{ steps.sofa.outputs.vs_vsdevcmd }} \
@@ -119,11 +113,6 @@ jobs:
             ccache -s
           fi
 
-          echo "${{ env.WORKSPACE_BUILD_PATH }}/lib/python3/site-packages/Sofa"
-          ls -la "${{ env.WORKSPACE_BUILD_PATH }}/lib/python3/site-packages/Sofa"
-
-          echo "${{ env.WORKSPACE_INSTALL_PATH }}/lib/python3/site-packages/Sofa"
-          ls -la "${{ env.WORKSPACE_INSTALL_PATH }}/lib/python3/site-packages/Sofa"
           
       - name: Sanitize artifact name
         id: sanitize
