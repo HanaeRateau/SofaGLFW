@@ -23,8 +23,7 @@
 namespace sofaimgui::python3::doc::iowindow
 {
 static auto IOWindow = R"(
-    The IOWindow submodule of the Sofa.ImGui module provides functions to add data to the IOWindow of the GUI.
-    It allows users to add data that can be subscribed to or published from the IOWindow. 
+The IOWindow is a window in the GUI that allows to share data with an external software. This sub-module allows users to add data that can be subscribed to or published from the IOWindow.
 
     Usage:
     ```python
