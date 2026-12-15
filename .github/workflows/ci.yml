@@ -119,6 +119,7 @@ jobs:
         with:
           source-path: ${{ env.WORKSPACE_SRC_PATH }}
           build-path: ${{ env.WORKSPACE_BUILD_PATH }}
+          extra-pythonpath: "${{ env.GITHUB_WORKSPACE }}/sofa/plugins/SofaPython3/lib/python3/site-packages:${{ env.SoftRobots_ROOT }}/lib/python3/site-packages:${{ env.SoftRobots.Inverse_ROOT }}/lib/python3/site-packages"
 
       - name: Upload documentation artifact
         uses: actions/upload-artifact@v4.4.0

@@ -8,6 +8,9 @@ inputs:
   build-path:
     description: Path to the SofaGLFW build directory
     required: true
+  extra-pythonpath:
+    description: Extra Python path to include when generating stubs. Seprated by a colon (:) on Linux/macOS or a semicolon (;) on Windows.
+    required: false
 
 outputs:
   stubs-path:
@@ -34,9 +37,18 @@ runs:
       env:
         SOURCE_PATH: ${{ inputs.source-path }}
         BUILD_PATH: ${{ inputs.build-path }}
+        EXTRA_PYTHONPATH: ${{ inputs.extra-pythonpath }}
       run: |
+        extra_pythonpath="$BUILD_PATH/plugins/SofaPython3/lib/python3/site-packages"
+        if [ -n "$EXTRA_PYTHONPATH" ]; then
+          if [[ "$RUNNER_OS" == "Windows" ]]; then
+            extra_pythonpath="$extra_pythonpath;$EXTRA_PYTHONPATH"
+          else
+            extra_pythonpath="$extra_pythonpath:$EXTRA_PYTHONPATH"
+          fi
+        fi
         bash "$SOURCE_PATH/doc/scripts/generate_python_stubs.sh" Sofa.ImGui "$SOURCE_PATH/doc/stubs" \
-          --extra-pythonpath "$BUILD_PATH/plugins/SofaPython3/lib/python3/site-packages" \
+          --extra-pythonpath "$extra_pythonpath" \
           --extra-import Sofa.SofaConstraintSolver \
           --extra-import Sofa.SoftRobots
         bash "$SOURCE_PATH/doc/scripts/generate_md_from_stubs.sh" "$SOURCE_PATH/doc/stubs/" Sofa.ImGui \
