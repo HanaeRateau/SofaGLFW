@@ -84,8 +84,10 @@ jobs:
       - name: Build and install
         shell: bash
         run: |
-          echo "${{ env.WORKSPACE_BUILD_PATH }}/lib/python3/site-packages"
-          ls -la "${{ env.WORKSPACE_BUILD_PATH }}/lib/python3/site-packages"
+          echo "${{ env.WORKSPACE_BUILD_PATH }}"
+          ls -la "${{ env.WORKSPACE_BUILD_PATH }}/"
+          ls -la "${{ env.WORKSPACE_BUILD_PATH }}/lib/"
+          ls -la "${{ env.WORKSPACE_BUILD_PATH }}/lib/python3/"
           echo "${{ github.workspace }}/sofa/plugins/SofaPython3/lib/python3/site-packages"
           ls -la "${{ github.workspace }}/sofa/plugins/SofaPython3/lib/python3/site-packages"
           echo "${{ env.SoftRobots_ROOT }}/lib/python3/site-packages"
