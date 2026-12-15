@@ -26,7 +26,7 @@ static auto MoveWindow = R"(
     :::info[DEPRECATED]
 
     MoveWindow is deprecated and will be removed in future versions. 
-    Use `Sofa.ImGui.addTCP`, `Sofa.ImGui.addActuator`, and `Sofa.ImGui.addAccessoryFeature` instead.
+    Use `Sofa.ImGui.addTCPTarget`, `Sofa.ImGui.addActuator`, and `Sofa.ImGui.addAccessoryFeature` instead.
 
     :::
 
@@ -56,7 +56,7 @@ static auto MoveWindow = R"(
 static auto setTCPDescription = R"(
     :::info[DEPRECATED]
 
-    Use `Sofa.ImGui.addTCP` instead.
+    Use `Sofa.ImGui.addTCPTarget` instead.
 
     :::
     
@@ -69,7 +69,7 @@ static auto setTCPDescription = R"(
 static auto setTCPLimits = R"(
     :::info[DEPRECATED]
 
-    Use `Sofa.ImGui.addTCP` instead.
+    Use `Sofa.ImGui.addTCPTarget` instead.
 
     :::
     

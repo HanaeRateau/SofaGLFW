@@ -35,7 +35,7 @@ static auto ProgramWindow = R"(
 )";
 
 static auto addGripper = R"(
-    Add the pick action to the program window.
+    Add the pick and place actions to the ProgramWindow.
 
     Parameters:
         data (BaseData): The data representing the gripper's distance.

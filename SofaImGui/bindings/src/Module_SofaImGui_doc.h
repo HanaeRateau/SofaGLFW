@@ -103,7 +103,7 @@ static auto clearTCPTargets = R"(
 )";
 
 static auto addActuator = R"(
-    Add an actuator to pilot from the Move, Program or IO windows.
+    Add an actuator to pilot from the Move and IO windows.
 
     Parameters:
         label (str): The label for the actuator.
@@ -119,7 +119,7 @@ static auto addActuator = R"(
 )";
 
 static auto addAccessoryFeature = R"(
-    Add an accessory (e.g. gripper) feature (e.g. opening) to the Move, Program or IO windows.
+    Add an accessory (e.g. gripper) feature (e.g. opening) to the Move and IO windows.
 
     Parameters:
         accessoryLabel (str): The label for the accessory.

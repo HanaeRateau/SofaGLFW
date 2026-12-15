@@ -43,7 +43,7 @@ static auto addData = R"(
 
     Parameters:
         label (str): The label for the data.
-        data (object): The data to be plotted. It can be a list, a numpy array, or any other iterable object.
+        data (object): The data to be plotted. It can be a list, a numpy array, or any other iterable object. In case of a list, only the first element is plotted.
         type (str, optional): The type of the data. It can be "double", "int", or "string". Default is "double".
         subplotIndex (int, optional): The index of the subplot where the data will be plotted. Default is 0.
 )";

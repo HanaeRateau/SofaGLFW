@@ -163,7 +163,7 @@ static auto information_addData = R"(
 
     Parameters:
         label (str): The label displayed for the information.
-        data (object): The information value to display.
+        data (object): The information value to display (read only).
         group (str): The group in which the information is displayed. Default is an empty string.
         help (str): Help text associated with the information. Default is an empty string.
 )";
@@ -176,7 +176,7 @@ static auto settings_addData = R"(
         data (object): The setting value.
         min (object, optional): The minimum allowed value. Defaults to None.
         max (object, optional): The maximum allowed value. Defaults to None.
-        group (str, optional): The group in which the setting is displayed. Default is "Default".
+        group (str, optional): The group in which the setting is displayed. Default is empty.
         help (str, optional): Help text associated with the setting. Defaults to an empty string.
         type (str, optional): The type of the setting, such as "double", "int", or "string". Defaults to "double".
 )";
