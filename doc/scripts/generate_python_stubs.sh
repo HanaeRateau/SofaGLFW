@@ -70,6 +70,8 @@ export PYTHONPATH="$preload_path${PYTHONPATH:+$path_sep$PYTHONPATH}"
 
 echo "PYTHONPATH: $PYTHONPATH"
 
+python -c "import sys; print(sys.path)"
+
 # runs pybind11-stubgen on Sofa.ImGui
 pybind11-stubgen \
   --output-dir "$STUBS_DIR" \
