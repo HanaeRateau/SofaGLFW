@@ -30,8 +30,7 @@ static auto MoveWindow = R"(
 
     :::
 
-    MoveWindow is a submodule of the Sofa.ImGui module that provides bindings for the Move window within the SOFA framework.
-    It allows users to set up the Move window from their SOFA Python scene.
+     The MoveWindow is a window in the GUI that allows to pilot the robot using sliders.
     
     Usage:
     ```python

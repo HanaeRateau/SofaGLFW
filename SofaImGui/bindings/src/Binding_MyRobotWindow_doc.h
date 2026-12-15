@@ -23,8 +23,8 @@
 namespace sofaimgui::python3::doc::myrobotwindow
 {
 static auto MyRobotWindow = R"(
-    MyRobotWindow is a Python module that provides bindings for the MyRobot Window within Sofa Robotics.
-    It allows users to set up the MyRobot Window from their SOFA Python scene.
+   The MyRobotWindow is a window in the GUI that allows to display and monitor the robot information and settings.
+    This sub-module allows to set up this window.
 
     Usage:
     ```python

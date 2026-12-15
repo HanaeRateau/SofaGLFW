@@ -23,8 +23,7 @@
 namespace sofaimgui::python3::doc::programwindow
 {
 static auto ProgramWindow = R"(
-        ProgramWindow is a Python module that provides bindings for the Program Window within Sofa Robotics.
-        It allows users to set up the Program Window from their SOFA Python scene.
+        The ProgramWindow is a window in the GUI that allows to program the robot and simulation data in general. This sub-module allows to set up this window.
 
         Usage:
         ```python

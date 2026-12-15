@@ -23,8 +23,8 @@
 namespace sofaimgui::python3::doc::plottingwindow
 {
 static auto PlottingWindow = R"(
-    PlottingWindow is a Python module that provides bindings for the Plotting Window within Sofa Robotics.
-    It allows users to set up the Plotting Window from their SOFA Python scene.
+    The PlottingWindow is a window in the GUI that allows to plot data over simulation time.
+    This sub-module allows to set up the window.
 
     Usage:
     ```python
