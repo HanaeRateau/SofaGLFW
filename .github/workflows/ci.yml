@@ -165,27 +165,6 @@ jobs:
           echo "LD_LIBRARY_PATH=$WORKSPACE_ARTIFACT_PATH/lib:$SOFA_ROOT/lib:$SoftRobotsInverse_ROOT/lib:$SoftRobots_ROOT/lib:$LD_LIBRARY_PATH" | tee -a $GITHUB_ENV
           # Add execution right on the tests
           chmod +x $WORKSPACE_BUILD_PATH/SofaImGui/tests/*_test${{ steps.sofa.outputs.exe }}
-
-      - name: Generate documentation
-        id: docs
-        if: ${{ contains(matrix.os, 'ubuntu') }}
-        uses: ./src/.github/actions/generate-docs
-        with:
-          source-path: ${{ env.WORKSPACE_SRC_PATH }}
-          build-path: ${{ env.WORKSPACE_BUILD_PATH }}
-          extra-pythonpath: "${{ env.WORKSPACE_INSTALL_PATH }}/lib/python3/site-packages:\
-            ${{ github.workspace }}/sofa/plugins/SofaPython3/lib/python3/site-packages:\
-            ${{ env.SoftRobots_ROOT }}/lib/python3/site-packages:\
-            ${{ env.SoftRobotsInverse_ROOT }}/lib/python3/site-packages"
-
-      - name: Upload documentation artifact
-        uses: actions/upload-artifact@v4.4.0
-        if: ${{ contains(matrix.os, 'ubuntu') }}
-        with:
-          name: sofaimgui-doc
-          path: |
-            ${{ steps.docs.outputs.markdown-path }}
-            ${{ steps.docs.outputs.stubs-path }}
           
       - name: Move python packages
         shell: bash
@@ -224,6 +203,27 @@ jobs:
         run: |
           cd $WORKSPACE_BUILD_PATH/SofaImGui/tests
           ./SofaImGui_test${{ steps.sofa.outputs.exe }}
+
+      - name: Generate` documentation
+        id: docs
+        if: ${{ contains(matrix.os, 'ubuntu') }}
+        uses: ./src/.github/actions/generate-docs
+        with:
+          source-path: ${{ env.WORKSPACE_SRC_PATH }}
+          build-path: ${{ env.WORKSPACE_BUILD_PATH }}
+          extra-pythonpath: "${{ env.WORKSPACE_INSTALL_PATH }}/lib/python3/site-packages:\
+            ${{ github.workspace }}/sofa/plugins/SofaPython3/lib/python3/site-packages:\
+            ${{ env.SoftRobots_ROOT }}/lib/python3/site-packages:\
+            ${{ env.SoftRobotsInverse_ROOT }}/lib/python3/site-packages"
+
+      - name: Upload documentation artifact
+        uses: actions/upload-artifact@v4.4.0
+        if: ${{ contains(matrix.os, 'ubuntu') }}
+        with:
+          name: sofaimgui-doc
+          path: |
+            ${{ steps.docs.outputs.markdown-path }}
+            ${{ steps.docs.outputs.stubs-path }}
 
   deploy-with-imgui:
     name: Deploy artifacts (with imgui)
